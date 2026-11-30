@@ -9,6 +9,16 @@ Add the sections that apply; skip the rest. Keep it short - run `claude-md-clean
 ## Verification
 - Before asking a human to verify behaviour that a browser tool (Playwright, Chrome DevTools MCP) can observe, drive the tool first and check whether the problem is reproducible. Escalate to a human only for things automation can't cover (physical device, third-party auth flow, subjective taste).
 
+## Process rules (fewer manual checks)
+These also apply to GSD sub-agents; pass them along when spawning planners, executors and reviewers.
+- **Logged-in checks:** when a review needs a signed-in session, open the page in the browser pane and ask the user to sign in there, then test it yourself (or use Playwright with a saved login state). Don't hand the check back to the user.
+- **UI reviews:** always run `/hallmark` first and loop fix → re-review until it reports no open issues (if the same finding survives 3 rounds, stop and ask the user). Then run `/design:design-critique` and fix what it raises.
+- **Liveliness:** use `/animejs`, `/animated-component-libraries` and `/userinterface-wiki` where motion or polish would help, respecting `prefers-reduced-motion`.
+- **Security gate before main/master:** every phase runs `/gsd-secure-phase` and `/security-audit` before its work can merge to main/master. Open threats block the merge.
+- **Executing phases:** run `/gsd-execute-phase` with `/ponytail:ponytail` active so plans get the smallest complete change.
+- **Brand design systems:** create and use a `/design:design-system` per brand. Build the base on an established UI framework and theme lightly on top rather than hand-rolling components; aim for the feel of Medusa UI / Coolify UI, especially for account and admin screens.
+- **PR review before merge:** every PR to main/master gets a Codex review (comment `@codex review` on the PR). If Codex is unavailable or out of quota, spawn a Claude review agent on the PR instead. Fix or answer its findings before merging.
+
 ## Node
 - Default to the latest Node LTS. Pin `.nvmrc`, `package.json` `engines`, the Dockerfile base image and CI to it, and run local verification under it. Fall back to the previous LTS only when a dependency or the host demonstrably blocks the latest (verify with `npm view <pkg> engines.node` and a real install/build/test), and record the blocker in the project docs.
 
@@ -43,7 +53,7 @@ Add the sections that apply; skip the rest. Keep it short - run `claude-md-clean
 
 ## Security
 - Before writing code for auth, sessions, passwords, file uploads, input validation or user data, read the matching OWASP cheat sheet at cheatsheetseries.owasp.org and follow it.
-- Per phase: review the touched surface (auth, input handling, data access, secrets, uploads, webhooks, CORS/headers, deploy config); report findings with evidence or "no issues found in touched surface". At release gates (opening a PR, milestone completion, pre-production deploy) offer the full security audit.
+- Per phase: review the touched surface (auth, input handling, data access, secrets, uploads, webhooks, CORS/headers, deploy config); report findings with evidence or "no issues found in touched surface". Before a phase merges to main/master, run `/gsd-secure-phase` and `/security-audit` (see Process rules); open threats block the merge.
 - Pin every GitHub Action to a full commit SHA with the version in a comment.
 
 ## Testing scope
