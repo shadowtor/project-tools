@@ -67,6 +67,67 @@ Accessibility always wins: a rule never justifies removing a keyboard path, a vi
 34. **Show progress in multi-step flows** (checkout, sign-up) with a step indicator showing done / current / remaining.
 35. **Icon + label in menus** for anything abstract; icons from one consistent set (same style, weight and fill).
 
+## Review checklist (run every screen through these)
+
+- Groups are closer inside than between (e.g. 4px inside, 24px between, on a 4/8/16/24 scale); separate sections with space, not divider lines; use few borders.
+- Text contrast at least 4.5:1, large text and UI parts at least 3:1 (on white, #767676 is the lightest passing grey).
+- Hit areas at least 44×44px even when the icon is 20px (pad the target, not the icon).
+- Loading: nothing under about 1s, a skeleton shaped like the content above 1s.
+- Errors say what happened and how to fix it, next to the field, with icon + text + colour, and keep what the user typed.
+- Motion 150-300ms: ease-out to enter, ease-in to exit, reduced-motion safe.
+- Dark mode: raise layers by making them lighter (e.g. base #121212 plus a 5-12% white overlay), not with shadows; never pure #000.
+
+## Colour in practice
+
+- One accent, reserved for the primary action and the selected state; everything else neutral. Use the brand colour on the crucial parts only, not whole bars and panels.
+- A shade per state: default, pressed (darker), disabled (pale tint with muted text), so states never look the same.
+- Tint big areas: large promo blocks use a light tint with an accent button, not a full-saturation fill.
+- Darken accent text: link and accent-coloured text uses a darker shade of the accent so it passes contrast.
+- Dark text on yellow and other light fills.
+- Navigation and icon sets: at most two colours, one marking the selection.
+- A second layer (dropdown, popover, sheet) is at least 2 shades or tints off its background.
+- A colour scheme uses tints of related hues, not unrelated saturated colours.
+- Gradients (if used): handles past the object edges so the blend is smooth; check contrast on top of them.
+
+## Components and forms
+
+- Inputs are boxes with a visible label above, never an underline-only field or a placeholder used as the label. Placeholders give a hint or example (search: "Artists, albums, songs…").
+- Mark optional fields "(Optional)" rather than marking required ones with an unexplained asterisk.
+- Size fields to their content (CVV short, address long); don't slice one value into several fields (full name, phone, date of birth stay one field).
+- Password fields have a show/hide toggle.
+- Radio buttons for one choice, checkboxes for several; for a large multi-select, toggle chips/tokens. Selected items must clearly stand out.
+- Long option lists (countries) let people type to filter and scroll, not scroll only.
+- Button hierarchy: one filled primary, secondary as outline or text; the main CTA in the accent colour and big enough to find.
+- Menu and settings labels drop redundant verbs ("Order history", not "View order history").
+- Homogeneous items (messages, transactions) go in a list, not a stack of separate cards; align icons and text to one edge.
+- Repeat the same pattern for the same control across screens (chip, stepper, size picker look identical everywhere).
+- Onboarding and multi-step flows show how many steps remain (dots or a step bar); offer social or passkey sign-in before the username/password form where it exists.
+- Avoid the super-minimal look: give each list row enough context ("Episode 1", "Downloading 38%"), not bare "#1" or an unlabeled bar.
+
+## Data and dashboards
+
+- One number first: lead with the key metric large, the rest smaller.
+- Add a comparison to every KPI ("+12% vs Oct").
+- One question per chart, with a title that states the answer ("Revenue is up 12%").
+- Label lines directly at their ends instead of a separate legend.
+- Grey out everything except the bar or series that matters.
+- Round numbers for scanning ($28.1K, 14%), full precision in a detail view.
+- Summarise before detail: a score and one sentence of insight beat a wall of raw metrics and paragraphs.
+
+## Layout and attention
+
+- Layouts read in a Z (top-left to bottom-right): put the CTA at the end of that path.
+- Show a glimpse of the next section so people know to scroll.
+- Put what matters where attention already goes (selective attention); cut clutter competing with the main task (Occam's razor: simpler wins).
+- Similar things look similar (same colour for all CTAs); show progress on unfinished tasks (Zeigarnik: "4,964 of 10,000 steps", continue watching).
+- Design the best moment and the ending (peak-end), and fix the worst moment first (peak-load), e.g. say exactly why a payment failed.
+- Frame positively ("You saved $34", "Free cancellation for 24 hours"); keep flows short so decisions are quick (Parkinson).
+- Trust signals (badges, credentials, reviews) only when they are real. Urgency, scarcity and variable rewards only when true and never manipulative; these also fall under `app-legal-risk-audit` (fake urgency and dark patterns).
+
+## Tells that make a product look AI-generated (avoid)
+
+Purple-to-pink gradient on everything; an emoji in every heading; em dashes all over the copy; three identical feature cards (give the main feature more room); fake-deep taglines ("It's not X. It's Y."); a sparkle icon on every button (name the action, not the technology); a fake terminal hero on a product for non-developers (show the real product); invented stats ("10K+ users, 99.9% uptime") instead of specific true ones; glowing borders and buttons. Run SlopMonster and Hallmark to catch these.
+
 ## Visual style directions
 
 Pick **one** direction per brand and record it in the brand's `/design:design-system`; don't mix them on one site. Each still has to pass every rule above.
@@ -78,6 +139,8 @@ Pick **one** direction per brand and record it in the brand's `/design:design-sy
 | Claymorphism (soft 3D shapes, tactile shadows) | Friendly, playful, wellness or learning apps | Heavy imagery hurts LCP; keep shadows subtle and text contrast high |
 | Liquid glass (translucent layers, blur, refraction) | Media controls, overlays, OS-native feel | Rule 14: contrast check on every background; `backdrop-filter` cost on low-end phones |
 | Neo-brutalism (bold colour, heavy outlines, hard shadows) | Creator marketplaces, bold brands, campaigns | Can overwhelm admin screens; keep forms and data views calmer |
+| Glassmorphism (frosted layers, blur, layered shadows) | Cards, overlays, fintech/media accents | Same as liquid glass: contrast and `backdrop-filter` cost |
+| Bold gradient backgrounds (vibrant mesh or 3D gradients) | Hero sections and campaign pages | Contrast for text on top; not the default purple AI gradient |
 | Expressive typography (type as the hero) | Editorial sites, studios, portfolios, landing pages | Rule 7-8 still apply; headings must stay real text, not images |
 
 **Current web patterns** (use deliberately, not by default):
