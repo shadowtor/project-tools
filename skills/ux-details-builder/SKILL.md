@@ -1,11 +1,13 @@
 ---
 name: ux-details-builder
-description: Check an app against 20 high-end UX details (skeleton loaders, optimistic updates, Cmd+K command menu, shortcut hints, undo toasts, stale-while-revalidate, prerendering, BlurHash placeholders, view transitions, swipe-to-dismiss sheets, interruptible springs, predictive back, hit slop, safe-area insets, one-time-code autofill, tabular numbers, balanced headlines, continuous corners, idempotency keys, safe-triangle menus) and build the ones that fit, one at a time, with reduced-motion respected. Use whenever the user wants UX polish, "make it feel native/premium", micro-interactions, a UX review that ends in real changes, or pastes a numbered list of UX details to implement - even if they don't name specific ones.
+description: Check an app against 20 high-end UX details (skeleton loaders, optimistic updates, Cmd+K command menu, shortcut hints, undo toasts, stale-while-revalidate, prerendering, BlurHash placeholders, view transitions, swipe-to-dismiss sheets, interruptible springs, predictive back, hit slop, safe-area insets, one-time-code autofill, tabular numbers, balanced headlines, continuous corners, idempotency keys, safe-triangle menus) and build the ones that fit, one at a time, with reduced-motion respected; also holds the design rules (spacing, 60-30-10 colour, type scale, Hick/Fitts/Jakob/Miller, bottom-nav checks, forms, copy) to apply when designing and to check in UI reviews. Use whenever the user wants UX polish, "make it feel native/premium", micro-interactions, a UX review that ends in real changes, or pastes a numbered list of UX details to implement - even if they don't name specific ones.
 ---
 
 # UX details builder
 
 Walks the 20 details in `references/ux-details.md` against the project, builds the ones that fit, and reports every item as Built, Already done, or Skipped.
+
+It also owns `references/design-rules.md`: the design rules (spacing, typography, colour, hierarchy, choices, mobile navigation, forms, copy) to follow whenever UI is designed or built, and to check in every UI review. In a review, list each broken rule as `rule | where | fix` and fix the ones the user approves.
 
 ## Rules
 
