@@ -7,7 +7,7 @@ description: Check an app against 20 high-end UX details (skeleton loaders, opti
 
 Walks the 20 details in `references/ux-details.md` against the project, builds the ones that fit, and reports every item as Built, Already done, or Skipped.
 
-It also owns `references/design-rules.md`: the design rules (spacing, typography, colour, hierarchy, choices, mobile navigation, forms, copy) to follow whenever UI is designed or built, and to check in every UI review. In a review, list each broken rule as `rule | where | fix` and fix the ones the user approves.
+It also owns `references/design-rules.md`: the design rules (spacing, typography, colour, hierarchy, choices, mobile navigation, forms, copy) to follow whenever UI is designed or built, and to check in every UI review. It is one table of rules with IDs (L1, C3, F10 and so on). In a review, walk every row and list each failure as `ID | where | fix` and fix the ones the user approves.
 
 ## Rules
 
