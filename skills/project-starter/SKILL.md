@@ -28,6 +28,8 @@ New project (empty or near-empty repo) or existing repo? Read the repo's README,
 For an existing repo, build a codebase map first (`/graphify` if installed) so the later review phase works from the graph, not scattered file reads. Create a `.graphifyignore` excluding dot-files/folders (`.env*`, `.planning/`, `.git/`, `.claude/`) first, since GSD keeps its state in `.planning/` and secrets must not be ingested.
 
 ### 2. Stack (new projects, or record for existing)
+For a new product idea, first run the `idea-reality` MCP (see `references/claude-setup.md`) to check what already exists and where the gap is; report the result before choosing a stack.
+
 Use the decision table in `references/stack.md`. Pick the smallest combination that meets the requirements - being in the toolbelt does not mean a project needs the tool. Verify current stable versions and supported integrations from official docs (or Context7 if available), not memory. Confirm the choice with the user in one short message (one recommendation, not a menu), then record it.
 
 ### 3. Claude setup

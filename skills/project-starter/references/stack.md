@@ -57,6 +57,9 @@ Choose **one** component system per frontend:
 - Tailwind + daisyUI: default for Astro and straightforward sites.
 - Tailwind + shadcn/ui + Kibo UI: custom Next.js products.
 - Mantine: dashboards, admin panels, data-heavy internal tools.
+- Astryx (`meta/astryx`, MIT, beta): Meta's design system with 150+ accessible components, theming via CSS variables and dark mode; an option for account/admin-heavy React 19 apps that want a full design system instead of shadcn. Needs React 19 and StyleX; check it's out of beta and fits the brand before choosing it.
+
+Design inspiration: browse pixlpin.com for real UI examples so designs feel clean and hand-made rather than generic; use it as reference, never copy a design outright.
 
 Reskin through theme tokens and CSS variables first. Charts: Chart.js (react-chartjs-2 in React) with accessible labels and a text/table equivalent. Motion: GSAP or Anime.js, not both; Motion or react-spring only for a concrete need. Respect `prefers-reduced-motion`, protect LCP/CLS, don't add an animation library when CSS suffices. Specialist libraries: see `toolbelt.md`.
 

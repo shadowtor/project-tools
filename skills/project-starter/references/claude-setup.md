@@ -43,6 +43,10 @@ The author's working setup, grouped so a newcomer can start with the core and ad
 | engineering-skills, engineering-advanced-skills, marketing-skills | Broad engineering and marketing skill packs |
 | cloudflare (`cloudflare/skills`) | Cloudflare Workers/product work (off by default; enable per project) |
 | discord | Discord channel integration |
+| video-shotcraft (`Vincentwei1021/video-shotcraft`, Apache-2.0) | Product promos and ads at release: captures real pages, storyboards from shot recipes, animates in Remotion, beat-syncs and renders an editable MP4. Uses your real screenshots and copy, so don't invent features or claims |
+| opengame (`nexu-io/opengame`) | Game projects (Unreal, Unity, Godot, web/Three.js): templates, game-craft handbooks, playtesting and QA. Use your own API keys; ignore its paid-gateway promos |
+| mobile-agent-testers (`pierridotite/mobile-agent-testers`, MIT) | Before handing a mobile app (Expo/React Native, Flutter, native, Capacitor) to real testers: parallel Claude agents on iOS simulators and Android emulators on GitHub Actions, playing personas (small phone, large text, RTL, other languages) and filing bug reports with screenshots. Free runners need a public repo (create the tester repo from its template); model cost is roughly $0.15-0.55 per phone |
+| ARTEX (`BaaRai/ARTEX`, AGPL-3.0) | Self-hosted autonomous penetration testing with evidence for each finding. **Only against your own apps on `test.<domain>` with explicit scope rules and approval gates on**; never against production or third-party hosts. Run it as a separate service (Coolify), don't vendor it (AGPL). Complements `security-holes-audit` at release gates |
 
 ## Standalone skills
 
@@ -86,6 +90,7 @@ Reviewed 2026-11-13. Install with `npx skills add <owner/repo>` (or the pack's o
 | context7 | Library docs | Core |
 | chrome-devtools | Browser inspection | `claude mcp add chrome-devtools --scope user npx chrome-devtools-mcp@latest` |
 | playwright | Browser automation | Via plugin |
+| idea-reality (`mnemox-ai/idea-reality-mcp`, MIT) | Pre-build reality check: scans GitHub, HN, npm, PyPI and Product Hunt for existing competitors | `claude mcp add idea-reality -- uvx idea-reality-mcp`. Run it when starting a new project to test usefulness and find an underserved niche before planning |
 | coolify | Operate a self-hosted Coolify (deploys, logs, env vars) | Needs the user's Coolify URL and token; keep tokens out of the repo |
 | netdata | Infra metrics and alerts | Optional, for self-hosted infra |
 | blender | 3D modelling via Blender | Optional, for 3D projects |
