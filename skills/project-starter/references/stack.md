@@ -61,6 +61,12 @@ Choose **one** component system per frontend:
 
 Design inspiration: browse pixlpin.com for real UI examples so designs feel clean and hand-made rather than generic; use it as reference, never copy a design outright.
 
+Icons and illustration (pick one icon set per project, never mix styles): Iconoir (MIT, 1,671 icons, React/React Native/Vue/CSS packages) is the default clean set; Font Awesome stays an option via the `icons` plugin. Use dooicons (free, MCP/prompt-driven SVG/PNG/JSX export) and Kitbitz (2,000+ hand-drawn illustrations) for empty states and spot art, and Iconly (iconly.pro) as a style reference. Check each one's licence before shipping its assets (dooicons, Kitbitz and Iconly state none on their pages).
+
+Copy-in UI and effects (reference for ideas first; copy only what the design needs, restyled to the brand tokens, and check the licence): Componentry (animated React components via shadcn CLI or MCP), Kexsio (live gallery of heroes, backgrounds, buttons, text and 3D effects), dqnamo lab (small interface studies such as hold-to-confirm and tactile buttons; no licence stated, ideas only), Loading UI and loading.dev (spinners and loaders; loading.dev is `npm install loading-dev`, React 19+; they back the skeleton/loading-state rule, not replace it), ThreeUI (copy-ready Three.js components and shaders) and Glass3D (glass-effect generator) for 3D projects only, SSGOI (page transitions on the Web Animations API; consider only where native view transitions per `modern-web-guidance` don't cover the need).
+
+Design inspiration: also browse recent.design (curated web, branding, motion and illustration) alongside pixlpin.com.
+
 Reskin through theme tokens and CSS variables first. Charts: Chart.js (react-chartjs-2 in React) with accessible labels and a text/table equivalent. Motion: GSAP or Anime.js, not both; Motion or react-spring only for a concrete need. Respect `prefers-reduced-motion`, protect LCP/CLS, don't add an animation library when CSS suffices. Specialist libraries: see `toolbelt.md`.
 
 ## Web platform standards (required for every web-based project)

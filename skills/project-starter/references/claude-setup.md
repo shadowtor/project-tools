@@ -59,7 +59,6 @@ The author's working setup, grouped so a newcomer can start with the core and ad
 | security-audit | local skill | Full multi-phase security audit (heavy; offered at release gates) |
 | project-stack | superseded by `project-starter` | Stack defaults |
 | open-source-standards | based on opensource.guide | Community files, licensing, security settings for public repos |
-| marketingskills | github.com/coreyhaines31/marketingskills | Marketing skill pack |
 | This repo's skills | `app-legal-risk-audit`, `security-holes-audit`, `ux-details-builder`, `claude-md-cleanup`, `project-starter` | Audits and builders |
 
 ## Reviewed skill packs
@@ -78,6 +77,9 @@ Reviewed 2026-11-13. Install with `npx skills add <owner/repo>` (or the pack's o
 | GoogleChrome/modern-web-guidance | **Required for web projects** (Apache-2.0, Chrome/Edge/Firefox/MDN-stewarded) | `modern-web-guidance` skill pack (optionally `chrome-extensions` for extension work) | Every site, web app, Electron/Tauri webview and PWA; see the section above and `claude-md-template.md` |
 | medusajs/medusa-agent-skills | **Add for Medusa projects only** (official; repo has no licence file, so install by reference, don't vendor; states it collects no data) | `medusa-dev`, optionally `ecommerce-storefront`. Skip `medusa-cloud` (we self-host on Coolify) and `learn-medusa` (tutorial) | Medusa backend, admin and storefront work |
 | medusajs/medusa-community-skills | **Reference only** - a curated list of third-party skills; its own README says to review each skill before installing | none by default; if needed, review the `codee-medusa-*` backend/testing skills first | Medusa projects needing extra conventions |
+| coreyhaines31/marketingskills | **Add selectively** (MIT, 53 skills; `npx skills add coreyhaines31/marketingskills`) | `copywriting`, `copy-editing`, `cro`, `seo-audit`, `ai-seo`, `schema`, `analytics`, `launch`, `pricing`, `onboarding`, `signup`, `product-marketing`; the rest on demand | Marketing and launch work for public sites; run SlopMonster over anything they write |
+| elayadesign/ai-design-skills | **Add selectively** (MIT; `npx skills add elayadesign/ai-design-skills`) | `landing-page-design` (landing pages), `figma-designer` (only if Figma is in use) | Landing-page design; subordinate to `design-rules.md` and Hallmark, which win on conflict |
+| cathrynlavery/diagram-design (diagramdesign.dev) | **Add** (MIT; `npx skills add cathrynlavery/diagram-design`) | the skill: 54 diagram types as single HTML+SVG files, brand-matched, redraws Mermaid/draw.io/Excalidraw | Architecture and flow diagrams in docs, READMEs and case studies |
 | DietrichGebert/ponytail | **Core** (already in plugins) | `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt` | Written into the project's CLAUDE.md so it is applied at every GSD stage (plan, execute, review) - see `claude-md-template.md` |
 | Graphify-Labs/graphify | **Already have; keep** | `/graphify` | Onboarding existing repos. Must coexist with GSD: exclude dot-files/folders (`.env*`, `.planning/`, `.git/`, `.claude/`) via `.graphifyignore` - see `claude-md-template.md` |
 | collectivebrain.de `design-design-critique`, `design-research-synthesis` | **Skip** - same Anthropic originals as the `design` plugin's `design-critique` and `research-synthesis` | none | Already covered |
