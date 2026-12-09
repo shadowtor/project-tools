@@ -171,6 +171,21 @@ One checklist for designing, building and reviewing UI. Each rule is a default, 
 | S5 | No glow | No glowing borders and buttons | All |
 | S6 | Passes Hallmark | `/hallmark` reports no open issues | R |
 
+## Shop, product and checkout pages
+
+Drawn from ecommerce UX research summaries (Baymard-style findings seen in short-form videos, so secondary: confirm against the original study before quoting any figure). Use these on stores, product pages, pricing pages and checkouts.
+
+| ID | Rule | Passes when | When |
+| --- | --- | --- | --- |
+| E1 | Guest checkout first | A shopper can pay without creating an account; sign-in is offered, not required | All |
+| E2 | Total and steps up front | The full cost (shipping, tax) and the number of checkout steps are visible before the last step | All |
+| E3 | Gallery shows what each image is | Product galleries use thumbnails or labels, not bare dots; the sole, back and scale shots are findable | All |
+| E4 | Search is a visible field | On stores with more than a few categories, search is an input in the header, not only an icon | All |
+| E5 | Size and fit are answerable | Scale is shown in photos or text; size guides use the shopper's own units; the size picker is visible before Add to bag | All |
+| E6 | Delivery as a date | Delivery shows an expected date or a clear cost, not only a range of days | All |
+| E7 | Outcome before specs | Product and pricing pages lead with what it does for the buyer; the spec table sits below and is short or jumpable | All |
+| E8 | Honest pricing | Plan tables don't use a decoy plan nobody should buy; every option is a real choice | All |
+
 ## Visual style directions
 
 Pick **one** direction per brand and record it in the brand's `/design:design-system`; don't mix them on one site. Every direction still has to pass the table above.
