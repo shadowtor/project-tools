@@ -69,6 +69,14 @@ Design inspiration: also browse recent.design (curated web, branding, motion and
 
 Reskin through theme tokens and CSS variables first. Charts: Chart.js (react-chartjs-2 in React) with accessible labels and a text/table equivalent. Motion: GSAP or Anime.js, not both; Motion or react-spring only for a concrete need. Respect `prefers-reduced-motion`, protect LCP/CLS, don't add an animation library when CSS suffices. Specialist libraries: see `toolbelt.md`.
 
+## Cloudflare speed, tags and consent (sites proxied through Cloudflare)
+
+Not for Shopify stores (they can't sit behind the Cloudflare proxy; use Shopify's Customer Privacy API and Web Pixels there). Check current plan limits before relying on any of these.
+- **Always on (free):** HTTP/3, Brotli, Early Hints, Tiered Cache; Cache Rules for static assets, images and fonts (never cache signed-in or admin HTML); Web Analytics plus Observatory for real-user speed alongside the release Lighthouse gate; WAF managed rules and Bot Fight Mode as a baseline; Turnstile on public forms; Access on admin and `test.` sites; Page Shield to see which third-party scripts actually load.
+- **Zaraz (tag manager and consent):** use when a site has two or more third-party tags (GA4, Meta/TikTok pixels) or needs a consent banner; skip for a single analytics tag (Cloudflare Web Analytics is simpler). It runs tags at the edge off the main thread, which helps INP and LCP. Free up to 1,000,000 events a month, then $5 per extra million; past the limit without the paid plan Zaraz switches off until the next billing cycle, so set up the usage alerts. Its consent banner is opt-in per purpose: assign every tool to a purpose (untagged tools skip consent) and add a visible "cookie settings" link calling `zaraz.showConsentModal()`. Confirm Google Consent Mode v2 support before using it for Google Ads. Record each tool and its purpose in the project docs.
+- **R2 and Images:** R2 for hot files (see storage below); edge image resizing only within its free allowance.
+- **Skip:** Rocket Loader (breaks scripts, hurts INP). Use Speculation Rules (native, see `modern-web-guidance`) for next-page prefetch.
+
 ## Web platform standards (required for every web-based project)
 
 Use `modern-web-guidance` (GoogleChrome; see `claude-setup.md`) as the source for current HTML/CSS/JS practice and browser support. Prefer native platform features (dialog/popover, view transitions, container queries, `:has()`, scroll-driven animation and so on) over libraries when Baseline support fits the project's browser targets; fall back with small custom code, not heavy polyfills. Keep the plugin on AutoUpdate so the guidance stays current.
