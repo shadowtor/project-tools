@@ -88,6 +88,25 @@ Reviewed 2026-11-13. Install with `npx skills add <owner/repo>` (or the pack's o
 | collectivebrain.de `design-design-critique`, `design-research-synthesis` | **Skip** - same Anthropic originals as the `design` plugin's `design-critique` and `research-synthesis` | none | Already covered |
 | collectivebrain.de `github-actions-sparen` | **Skip as install** - the minutes/billing guidance is already in `stack.md` hosting rules and the local `github-workflows` skill; revisit if a deploy is blocked by a spending limit | none | Reference only |
 
+## Candidates seen, not yet vetted
+
+Spotted in short-form videos on 2026-12-10; names and star counts are as shown on screen, none checked at source. Vet (licence, maintainer, what it reads and writes, install source) before adding any of them to the tables above.
+
+| Candidate | What it claims | Fit |
+| --- | --- | --- |
+| mukul975/Privacy-Data-Protection-Skills (`/plugin marketplace add mukul975/Privacy-Data-Protection-Skills`) | Privacy and data-protection checks for apps | Compare against `app-legal-risk-audit` before adding; the video's five checks (privacy policy linked at sign-up, no tracking before consent, row-level security on user tables, age gate under 13, clear subscription price and cancel) are already covered by our legal audit and the consent rules |
+| `/i-have-adhd` | Answer-first, no-fluff replies with numbered steps | Matches the concise-output preference; test before adopting |
+| `/prompt-master` | Writes prompts for other AI tools | Low priority |
+| `/unslop` | Turns AI-looking UIs into designs with character | Overlaps Hallmark and our installed unslop-ui; skip unless it beats them |
+| `/obsidian-markdown` (from Obsidian) | Read and write an Obsidian vault | Only if notes live in Obsidian |
+| `/brag` | Turns a built project into a launch video with music and motion | Overlaps video-shotcraft; compare for release ads |
+| `/understand` | Interactive map of a codebase | Overlaps Graphify; compare |
+| `/planning-with-files` | Saves plans to files so long tasks survive `/clear` | GSD already does this; skip |
+| `/mem-search` | Cross-session memory search | Check what it stores and where before use; we already use memory files and `/gsd-mempalace-*` |
+| LobbyStack (MIT) | Open-source AI phone receptionist: Next.js, Postgres + pgvector with row-level security, Redis + BullMQ, Drizzle, Better Auth, AI SDK, Twilio/Telnyx, hosted with Dokploy | Reference architecture for voice-agent projects; its stack matches ours (Dokploy is the Coolify alternative; we stay on Coolify) |
+
+The creators of the "10 game repos" (@scalingwithsoltane, five repos unnamed on screen), "10 Claude skills" and "16 animation repos" (@nicksrv.clips, about ten unnamed) videos hand out the full lists by comment or DM.
+
 ## MCP servers
 
 | Server | Purpose | Notes |
