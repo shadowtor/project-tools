@@ -87,6 +87,9 @@ Reviewed 2026-11-13. Install with `npx skills add <owner/repo>` (or the pack's o
 | Graphify-Labs/graphify | **Already have; keep** | `/graphify` | Onboarding existing repos. Must coexist with GSD: exclude dot-files/folders (`.env*`, `.planning/`, `.git/`, `.claude/`) via `.graphifyignore` - see `claude-md-template.md` |
 | collectivebrain.de `design-design-critique`, `design-research-synthesis` | **Skip** - same Anthropic originals as the `design` plugin's `design-critique` and `research-synthesis` | none | Already covered |
 | collectivebrain.de `github-actions-sparen` | **Skip as install** - the minutes/billing guidance is already in `stack.md` hosting rules and the local `github-workflows` skill; revisit if a deploy is blocked by a spending limit | none | Reference only |
+| pbakaus/impeccable (impeccable.style) | **Add after a trial** | `npx skills add pbakaus/impeccable`, then `/impeccable init`; 62 AI-slop design checks, critique/audit/polish commands, reads `DESIGN.md` and `PRODUCT.md` | Apache-2.0, ~125k stars (as shown on GitHub, 2026-12-10). Overlaps Hallmark and `unslop-ui`; run it against one real page and keep it only if it finds things they miss. Don't turn on `hooks` without checking what they run |
+| Leonxlnx/taste-skill (tasteskill.dev) | **Trial; likely overlaps `design-taste-frontend`** | `npx skills add Leonxlnx/taste-skill`; page systems, palettes, bundled photos, then a browser check at desktop/tablet/phone widths | MIT, ~128k stars, needs Node 22+ and a Chromium browser. Compare with the installed `design-taste-frontend` before adding |
+| transitions.dev | **Reference; trial the scanner** | Library of 48+ UI transitions (some Pro only); `npx transitions-agent` scores motion 0-100 locally and proposes diffs; a GitHub Action can gate merges | Licence not stated on the site, so check per component before copying. Adds a second motion advisor, so pick one primary per project |
 
 ## Candidates seen, not yet vetted
 
@@ -95,11 +98,11 @@ Spotted in short-form videos on 2026-12-10; names and star counts are as shown o
 | Candidate | What it claims | Fit |
 | --- | --- | --- |
 | mukul975/Privacy-Data-Protection-Skills (`/plugin marketplace add mukul975/Privacy-Data-Protection-Skills`) | Privacy and data-protection checks for apps | Compare against `app-legal-risk-audit` before adding; the video's five checks (privacy policy linked at sign-up, no tracking before consent, row-level security on user tables, age gate under 13, clear subscription price and cancel) are already covered by our legal audit and the consent rules |
-| `/i-have-adhd` | Answer-first, no-fluff replies with numbered steps | Matches the concise-output preference; test before adopting |
+| `/i-have-adhd` (`ayghri/i-have-adhd`) | Answer-first replies: lead with the next action, numbered steps, lists capped at 5. MIT, ~66k stars (checked 2026-12-10) | Matches the concise-output preference but the output style already does this; its `hooks` and `scripts` folders are undocumented, so read them before installing |
 | `/prompt-master` | Writes prompts for other AI tools | Low priority |
 | `/unslop` | Turns AI-looking UIs into designs with character | Overlaps Hallmark and our installed unslop-ui; skip unless it beats them |
 | `/obsidian-markdown` (from Obsidian) | Read and write an Obsidian vault | Only if notes live in Obsidian |
-| `/brag` | Turns a built project into a launch video with music and motion | Overlaps video-shotcraft; compare for release ads |
+| `/brag` (`latent-spaces/brag`) | Turns a built project into a launch video with music, motion and share copy via the Hyperframes CLI. MIT, ~24k stars, needs Node 22+ and FFmpeg (checked 2026-12-10) | Writes `brag-output/`; what it sends to Hyperframes is undocumented, so skip it on private projects until the source is read. Overlaps video-shotcraft |
 | `/understand` | Interactive map of a codebase | Overlaps Graphify; compare |
 | `/planning-with-files` | Saves plans to files so long tasks survive `/clear` | GSD already does this; skip |
 | `/mem-search` | Cross-session memory search | Check what it stores and where before use; we already use memory files and `/gsd-mempalace-*` |
