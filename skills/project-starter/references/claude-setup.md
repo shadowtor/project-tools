@@ -90,6 +90,22 @@ Reviewed 2026-11-13. Install with `npx skills add <owner/repo>` (or the pack's o
 | pbakaus/impeccable (impeccable.style) | **Add after a trial** | `npx skills add pbakaus/impeccable`, then `/impeccable init`; 62 AI-slop design checks, critique/audit/polish commands, reads `DESIGN.md` and `PRODUCT.md` | Apache-2.0, ~125k stars (as shown on GitHub, 2026-12-10). Overlaps Hallmark and `unslop-ui`; run it against one real page and keep it only if it finds things they miss. Don't turn on `hooks` without checking what they run |
 | Leonxlnx/taste-skill (tasteskill.dev) | **Trial; likely overlaps `design-taste-frontend`** | `npx skills add Leonxlnx/taste-skill`; page systems, palettes, bundled photos, then a browser check at desktop/tablet/phone widths | MIT, ~128k stars, needs Node 22+ and a Chromium browser. Compare with the installed `design-taste-frontend` before adding |
 | transitions.dev | **Reference; trial the scanner** | Library of 48+ UI transitions (some Pro only); `npx transitions-agent` scores motion 0-100 locally and proposes diffs; a GitHub Action can gate merges | Licence not stated on the site, so check per component before copying. Adds a second motion advisor, so pick one primary per project |
+| nextlevelbuilder/ui-ux-pro-max-skill | **Trial; likely overlaps** | Styles, palettes and font pairings as a skill | MIT, ~162k stars (GitHub, 2026-12-10). Compare with `design-taste-frontend` and `ux-details-builder` before adding |
+| meta/astryx | **Reference for admin/app UI** | Meta's design system, offered as a Claude Code plugin | MIT, ~36k stars. Check what the plugin installs; do not stack it on top of the per-brand design system, use it to inform one |
+| lucasmarkes/hairline | **Optional polish** | Isometric line figures that react to the pointer; React or plain JS | ~4.7k stars, licence not checked. Honour `prefers-reduced-motion`; no hover-only meaning on touch |
+| 21st-dev/magic-mcp (21st.dev) | **Reference** | Searchable UI component library via MCP | ISC, ~6.9k stars. Components are third-party; check each licence; overlaps shadcn/Magic UI |
+| magicuidesign/magicui | **Reference** | Copy-paste animated React components | MIT, ~24k stars. Pairs with shadcn; one animation system per project |
+| GLips/Figma-Context-MCP | **Add when a project has Figma files** | Lets the agent read Figma layout data | MIT, ~16k stars. Needs a Figma token: keep it in Infisical |
+| siddharthvaddem/openscreen | **Add for demo videos** | Screen recorder that outputs polished demos, no watermark | MIT, ~40k stars, desktop app |
+| Vincentwei1021/anything2explainer | **Trial** | Topic in, narrated explainer video out (Claude Code/Codex skill) | ~4k stars, licence listed as "other": read it before commercial use |
+| storytold/effectcraft | **Trial** | Open-source motion graphics and compositing tool in Rust | Apache-2.0, ~9.7k stars |
+| lemomo-ai/lemo-opuscar | **Reference** | 99 film styles as code for Claude Code | ~28k stars, licence "other": read it before use |
+| alchaincyf/huashu-motion, huashu-art-motion, huashu-design | **Reference** | Launch films, 35 art motion styles, deliverable designs | MIT; docs are partly Chinese. Overlap with the MotionSites and Hallmark rows |
+| google-labs-code/design.md (DESIGN.md spec) | **Adopt the format** | A `DESIGN.md` file that records a project's design tokens and rules for agents | Apache-2.0, ~30k stars. Fits the per-brand design system; Impeccable also reads it. `bergside/design-md-chrome` (MIT) extracts one from a live site |
+| danielgatis/rembg, xinntao/Real-ESRGAN | **Utility** | Background removal; image upscaling | MIT and BSD-3-Clause. Local tools for asset prep |
+| DioxusLabs/dioxus (Rust vibe-coding stack: Dioxus, axum_session_auth, Turso, Bacon) | **Reference only** | One Rust codebase for web, desktop, mobile and server | Apache-2.0, ~40k stars. Matches the "Rust only for desktop or measured hotspots" rule in the Bun/Rust notes; not a default |
+
+Already covered by what we have: `frontend-design`, Hallmark, `unslop-ui`, Blender MCP, MotionSites, and Anthropic's `claude-code-setup` plugin (installed). Not found at source, so left out: "Unslop" (the video's nine-step version), Google's `enhance-prompt` and `extract-design-md` skills, and the Gemini Frontend Design skill (names only; ask the creator or search Google's repos before adding).
 
 ## Candidates seen, not yet vetted
 
