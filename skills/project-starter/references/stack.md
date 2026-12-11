@@ -105,6 +105,8 @@ Decision tree: content/search-driven -> Astro; account areas without native need
 | Redis | Cache, queues, rate limiting, locks; Postgres stays authoritative |
 | Cloudflare Web Analytics | Default cookieless analytics (no consent banner needed); off on `test.` |
 | Umami | Full analytics when needed (self-hosted or cloud) |
+| Microsoft Clarity | Free session replay and heatmaps for UX debugging, only on projects that need to see where users get stuck. It sets analytics cookies (`_clck`, `_clsk`), so it goes behind consent: add the tag through Zaraz or the consent banner and call `clarity('consent', ...)`; without a consent signal EEA/UK/CH visitors get no recordings. Mask all form inputs and payment/account screens, never record staff/admin dashboards, off on `test.`, list it in the privacy policy. Don't run it alongside PostHog replay (pick one) |
+
 | Uptime Kuma | Availability monitoring, ideally outside the app's failure domain |
 | GlitchTip or PostHog | Error tracking - pick one primary; PostHog adds replay/product context |
 | Listmonk + Postal | Newsletters (Listmonk) and delivery (Postal); double opt-in, unsubscribe, bounce handling |
