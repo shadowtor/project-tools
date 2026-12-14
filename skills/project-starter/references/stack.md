@@ -109,6 +109,7 @@ Decision tree: content/search-driven -> Astro; account areas without native need
 | Umami | Full analytics when needed (self-hosted or cloud) |
 | Microsoft Clarity | Free session replay and heatmaps for UX debugging, only on projects that need to see where users get stuck. It sets analytics cookies (`_clck`, `_clsk`), so it goes behind consent: add the tag through Zaraz or the consent banner and call `clarity('consent', ...)`; without a consent signal EEA/UK/CH visitors get no recordings. Mask all form inputs and payment/account screens, never record staff/admin dashboards, off on `test.`, list it in the privacy policy. Don't run it alongside PostHog replay (pick one) |
 
+| Anubis (`TecharoHQ/anubis`, MIT, ~25k stars, active) | Reverse-proxy proof-of-work check that stops AI crawlers hammering a self-hosted site (Go, sits in front of the app, e.g. in Traefik/Coolify). Use only when crawler load is a measured problem on a site not already behind Cloudflare Bot Fight Mode or Turnstile; it adds a challenge page for visitors, so exempt search-engine bots and feeds you want indexed, and test the challenge on phones. Not installed or tried |
 | Uptime Kuma | Availability monitoring, ideally outside the app's failure domain |
 | GlitchTip or PostHog | Error tracking - pick one primary; PostHog adds replay/product context |
 | Listmonk + Postal | Newsletters (Listmonk) and delivery (Postal); double opt-in, unsubscribe, bounce handling |

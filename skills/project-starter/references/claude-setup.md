@@ -154,7 +154,8 @@ A video (chase_ai_, checked against secondary write-ups; I did not find Anthropi
 - **Scripting every step:** "walk every row of the ID'd table" and the fixed viewport list are prescriptive. Keep them for UI reviews, where completeness is the point, but state the goal ("no clipped text, no overlap at any size") first.
 - **Forced sub-agents:** not forced, but "pass these rules to every sub-agent" copies the whole rule block into each one. Pass only the rules that sub-agent's task needs.
 - **Not present:** "double-check", "think step by step", severity tags, a tiny token budget.
-- **Next step:** run `/doctor prompt-audit` (Anthropic's audit for CLAUDE.md and skills; named in the video, not run here) on one real project's CLAUDE.md and on the global one, then decide what to cut. Changing the global process rules is your call; nothing was changed.
+- **Done 2026-12-14:** the template and the global CLAUDE.md now give each process rule a one-line "Why", replace stacked reviews with one completion check per phase (one reviewer per diff, Codex once per PR), and tell sub-agents to receive only the rules they need.
+- **Still to do:** run `/doctor prompt-audit` (Anthropic's audit for CLAUDE.md and skills; named in the video, not run here) on one real project's CLAUDE.md and on the global one, then decide what to cut. Changing the global process rules is your call; nothing was changed.
 
 ## MCP servers
 
