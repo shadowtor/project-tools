@@ -28,7 +28,8 @@ Preserve an existing project's architecture. Record the selected stack, exceptio
 | --- | --- | --- |
 | **Next.js** | Any authenticated web app, SaaS, portal, dashboard; Payload-backed apps; the web half of a web + mobile product | Content-led marketing sites (use Astro) |
 | **Rust** | Desktop apps (via Tauri), CLIs, and performance- or memory-critical services and libraries; native modules/WASM where JS is the measured bottleneck | CRUD web apps and anything where JS/TS is fast enough - the build and hiring cost isn't worth it |
-| **Tailwind + shadcn/ui** | All custom React UI (Next.js, Tauri webview); Tailwind alone (+ daisyUI) for Astro | Mantine-based admin tools (don't mix systems) |
+| **Semi Design** | First pick for React app, portal and admin UI (after the spike in "UI and motion") | Mixing with shadcn or Mantine in one frontend |
+| **Tailwind + shadcn/ui** | Custom or brand-led React UI when Semi doesn't fit (Next.js, Tauri webview); Tailwind alone (+ daisyUI) for Astro | Mantine-based admin tools (don't mix systems) |
 | **Node.js** | Production runtime for Next.js and most server code (latest LTS, pinned in `.nvmrc`, `engines`, Dockerfile, CI) | - |
 | **Bun** (preferred for speed) | Package manager (`bun install`), script and task runner, test runner, standalone services/workers/CLIs that don't depend on Node-only APIs | Production runtime for Next.js unless verified end to end (build, deploy image, native deps, Docker); keep the Node LTS pin as the fallback and record the decision |
 | **PostgreSQL** | Default store for all custom application data | Caching, queues, ephemeral state (Redis) |
@@ -54,6 +55,7 @@ Rule of thumb: Next.js + Postgres + Drizzle on Bun tooling (Node LTS at runtime)
 ## UI and motion
 
 Choose **one** component system per frontend:
+- **Semi Design** (`@douyinfe/semi-ui`, ByteDance, semi.design): first pick for React apps, portals and admin UIs that want a full, clean design system. MIT on npm (GitHub shows no SPDX licence, so confirm the LICENSE file), ~10.7k stars, active; thousands of design tokens, dark mode on any theme, 10+ languages with automatic RTL, a Figma kit and an MCP/skills page for agents. Gaps to check in a one-page spike before committing: Next.js App Router and SSR support is undocumented (components need `'use client'`), React 19 is unconfirmed (peer range is `>=16`), keyboard and focus support is "frequently used components, not all", and Tailwind coexistence is thin. Record the spike result in the project's CLAUDE.md. Marketing and brand-led custom UI still use the options below.
 - Tailwind + daisyUI: default for Astro and straightforward sites.
 - Tailwind + shadcn/ui + Kibo UI: custom Next.js products.
 - Mantine: dashboards, admin panels, data-heavy internal tools.
