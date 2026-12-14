@@ -186,6 +186,30 @@ Drawn from ecommerce UX research summaries (Baymard-style findings seen in short
 | E7 | Outcome before specs | Product and pricing pages lead with what it does for the buyer; the spec table sits below and is short or jumpable | All |
 | E8 | Honest pricing | Plan tables don't use a decoy plan nobody should buy; every option is a real choice | All |
 
+## Polish details
+
+Seen in a short-form video of 17 polish tips to give Claude before publishing (read from on-screen slides, so secondary). Cheap to check on every UI review.
+
+| ID | Rule | Passes when | When |
+| --- | --- | --- | --- |
+| Q1 | Fewer alignment lines | Text, images and buttons share a small set of left edges; no stray one-off indents | All |
+| Q2 | Share previews set | Every page has meta tags and a preview image so links look right when shared | All |
+| Q3 | Smooth motion | Animation and video run at 24 fps or more; nothing looks choppy | All |
+| Q4 | One hue per shade set | Tints and shades of a colour keep the same hue, not drifting toward grey or another colour | All |
+| Q5 | Buttons on one line | Button labels don't wrap; long labels shrink or the button grows instead | All |
+| Q6 | Eased gradients | Fades and gradients over images or text have no visible hard line; use eased stops | All |
+| Q7 | Slashed zeros in code | Code and access codes use a font whose zero is slashed or dotted, so 0 and O can't be mixed up | All |
+| Q8 | Overlapping fades fade as a group | Elements that overlap fade together as one group, so the overlap doesn't flash brighter | All |
+| Q9 | Active row doesn't jump | Highlighting a row or tab doesn't shift its neighbours sideways | All |
+| Q10 | Use the design system | New UI uses the project's tokens and components, not one-off values | All |
+| Q11 | Keep the focus ring | Keyboard focus is always visible; never `outline: none` without a replacement | All |
+| Q12 | Nothing scrolls sideways | No horizontal scroll at any width in the viewport matrix, so the page doesn't wiggle on phones | All |
+| Q13 | No thin small text | Small text uses a regular weight or heavier; thin strokes vanish at small sizes | All |
+| Q14 | Urgency in words | Warnings and errors say what's wrong in words, not only red, because not everyone can see red | All |
+| Q15 | Full screens in svh | Full-height sections use `svh` (or `dvh`), not `100vh`, so the mobile address bar doesn't move the layout | All |
+| Q16 | Tint shadows | Shadows on coloured surfaces are tinted from the surface colour; grey shadows look dirty | All |
+| Q17 | Hang the quote marks | Opening quote marks hang outside the text block so every line starts on the same edge | All |
+
 ## Visual style directions
 
 Pick **one** direction per brand and record it in the brand's `/design:design-system`; don't mix them on one site. Every direction still has to pass the table above.
