@@ -54,7 +54,7 @@ Goal: fewer manual checks by the developer. When spawning a sub-agent, give it t
 - Run the CLI with `DISABLE_TELEMETRY=1` set (user-level env var); never turn telemetry back on without asking.
 
 ## Preferred technologies
-- Default web app: Next.js + PostgreSQL + Drizzle (Prisma only if already used), Tailwind + shadcn/ui, Redis only when a need appears, Expo for mobile. Desktop and performance-critical native code: Rust (Tauri). See `project-starter` `stack.md` "Where to use the preferred technologies".
+- Default web app: Next.js + PostgreSQL + Drizzle (Prisma only if already used), Semi Design first for React app and admin UI (Tailwind + shadcn/ui when Semi doesn't fit, see `stack.md`), Redis only when a need appears, Expo for mobile. Desktop and performance-critical native code: Rust (Tauri). See `project-starter` `stack.md` "Where to use the preferred technologies".
 - Prefer Bun for installs, scripts and tests; keep Node LTS as the production runtime unless Bun is verified end to end for that project.
 
 ## Secrets (Infisical)
