@@ -80,5 +80,9 @@ Goal: fewer manual checks by the developer. When spawning a sub-agent, give it t
 - Follow the `project-starter` stack defaults unless overridden here. Record overrides and justified exceptions below:
   - (none yet)
 
-## Model allocation (optional, Claude GSD)
-- Routine planning, research, implementation, docs: the mid-tier model. Bounded mapping/classification: the small model. Escalate to the top-tier model only for material uncertainty, significant architecture tradeoffs, conflicting evidence, complex security judgment, or a repeatedly failing check - not for access or infrastructure failures. Return to the mid-tier model once the decision is made. Pass the model explicitly when spawning sub-agents.
+## Model allocation (Claude GSD)
+- Opus runs the main chat, orchestration, planning and discussion. Sonnet executes plans and does research and code review. Haiku verifies (`gsd-verifier` and similar checkers). Set once in `~/.gsd/defaults.json` (`models`, `model_overrides`); pass the model explicitly when spawning other sub-agents. Why: planning mistakes are the costliest, execution is the bulk of the tokens, and verification is a bounded check. If Haiku passes work it should have failed, move verification to Sonnet for that project.
+- Escalate beyond this only for material uncertainty, conflicting evidence, complex security judgment or a repeatedly failing check - not for access or infrastructure failures.
+
+## Goal-driven phases (GSD)
+- Run each GSD phase under Claude Code's `/goal` with one checkable end state plus the check, for example "all plan tasks done, tests exit 0, build exits 0, git status clean, VERIFICATION.md says passed". Do the checks yourself with the shell, Playwright and the test environment. The human signs in to systems and creates test keys you lack; production secrets are never requested or used (they reach the app through Coolify), and production steps stop for a human. Why: it removes per-turn check-ins without removing the checks.
