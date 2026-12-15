@@ -54,26 +54,7 @@ Rule of thumb: Next.js + Postgres + Drizzle on Bun tooling (Node LTS at runtime)
 
 ## UI and motion
 
-Choose **one** component system per frontend:
-- **Semi Design** (`@douyinfe/semi-ui`, ByteDance, semi.design): first pick for React apps, portals and admin UIs that want a full, clean design system. MIT on npm (GitHub shows no SPDX licence, so confirm the LICENSE file), ~10.7k stars, active; thousands of design tokens, dark mode on any theme, 10+ languages with automatic RTL, a Figma kit and an MCP/skills page for agents. Gaps to check in a one-page spike before committing: Next.js App Router and SSR support is undocumented (components need `'use client'`), React 19 is unconfirmed (peer range is `>=16`), keyboard and focus support is "frequently used components, not all", and Tailwind coexistence is thin. Record the spike result in the project's CLAUDE.md. Marketing and brand-led custom UI still use the options below.
-- Tailwind + daisyUI: default for Astro and straightforward sites.
-- Tailwind + shadcn/ui + Kibo UI: custom Next.js products.
-- Mantine: dashboards, admin panels, data-heavy internal tools.
-- Astryx (`meta/astryx`, MIT, beta): Meta's design system with 150+ accessible components, theming via CSS variables and dark mode; an option for account/admin-heavy React 19 apps that want a full design system instead of shadcn. Needs React 19 and StyleX; check it's out of beta and fits the brand before choosing it.
-
-Design inspiration: browse pixlpin.com for real UI examples so designs feel clean and hand-made rather than generic; use it as reference, never copy a design outright.
-
-Icons and illustration (pick one icon set per project, never mix styles): Iconoir (MIT, 1,671 icons, React/React Native/Vue/CSS packages) is the default clean set; Font Awesome stays an option via the `icons` plugin. Use dooicons (free, MCP/prompt-driven SVG/PNG/JSX export) and Kitbitz (2,000+ hand-drawn illustrations) for empty states and spot art, and Iconly (iconly.pro) as a style reference. Check each one's licence before shipping its assets (dooicons, Kitbitz and Iconly state none on their pages).
-
-Copy-in UI and effects (reference for ideas first; copy only what the design needs, restyled to the brand tokens, and check the licence): Componentry (animated React components via shadcn CLI or MCP), Kexsio (live gallery of heroes, backgrounds, buttons, text and 3D effects), dqnamo lab (small interface studies such as hold-to-confirm and tactile buttons; no licence stated, ideas only), Loading UI and loading.dev (spinners and loaders; loading.dev is `npm install loading-dev`, React 19+; they back the skeleton/loading-state rule, not replace it), ThreeUI (copy-ready Three.js components and shaders) and Glass3D (glass-effect generator) for 3D projects only, SSGOI (page transitions on the Web Animations API; consider only where native view transitions per `modern-web-guidance` don't cover the need).
-
-Hand-drawn or sketch-style motion (illustration sites, explainers): Rough.js for pencil-sketch shapes (about 20k stars), Manim for maths animations, sakuga-vfx (anime smoke and impacts), pixelfx (retro pixel effects), huashu-art-motion (paintings that move), anidoodle, papercraft and a WebGL fluid effect (repo names seen on screen, not verified); check licence and reduced-motion. Short CSS tricks (rotating glow with `@property`, `counter-reset`, `background-clip: text`, `clip-path: inset()`, `:focus-within`) are covered by `modern-web-guidance`: search it first.
-
-Artistic QR codes from an image: visualcodes.aleksandra.design (free; confirm the code still scans and its licence before using one in a campaign).
-
-Design inspiration: also browse recent.design (curated web, branding, motion and illustration) alongside pixlpin.com. yum.design searches 34,000 real app and website screens with their hex colours, type and motion, and has an MCP (`claude mcp add --transport http yum https://yum.design/mcp`); the free plan is 20 searches a day, Pro is paid, so ask before upgrading. Screens belong to their makers: reference only, never copy. Also: godly.website (curated site inspiration by category), colorhunt.co (free curated palettes), fontjoy.com (font pairing generator; check the licence of the fonts it picks) and haikei.app (SVG blobs, waves and backgrounds; the Pro tier removes attribution and unlocks hi-res export). More inspiration and asset sites seen (not checked at source): land-book.com (landing pages by industry), collectui.com (UI patterns by component), screensdesign.com (app screens), inspora.design, iconly.design, bencho.dev (small 3D and particle effects), recordmee.com (design prompts and skills), motionsites.ai and studio.motionsites.ai (scroll and 3D site prompts, browser editor), fontinlogo.com (fonts used by real brands) and arcoty.pe (font discovery). Check each licence and terms before using anything from them. Forge (forge.ui8.ai) shared fragments to borrow effects and styling from, seen 2026-12-14: generative-visual fragments "holo" (3D sci-fi HUD with layers, bloom, depth of field, film grain, topographic contours; the only one that rendered in the in-app browser, and it exposes dozens of tunable parameters), "3D Tracking", "Logo reveal", "Dither studio", "Glass lens", "Gradient lab" and "ASCII render"; and document-style fragments "Component states", "Brand deck", "Brand guidelines", "Social kit", "Business card and letterhead", "Invoice" and "Proposal". Most showed only a dark loading state in the pane, so I judged them by title, not by looking at them: open them in a normal browser before choosing one. Any of the WebGL ones used on a site must follow the existing rules: lazy-load, static fallback image, LCP within budget, `prefers-reduced-motion` off switch. Links: frag_8d05f23f-6cfe-4bbe-aeb2-424ec5c6b40c (holo), frag_6d944b64-2a9a-40c8-a0be-2628182fe2cf (3D Tracking), frag_503cc6fa-fc72-4239-9472-c3a63d120f84 (Logo reveal), frag_5402aba0-e2a4-4621-a192-7d0a6c6dbc7d (Dither studio), frag_d2cbad80-4460-4416-8a15-dda01eaacd98 (Glass lens), frag_5d1de479-b927-4ce3-a8bc-3ca16e14a968 (Gradient lab), frag_9b542c7d-87bc-4c7a-9cce-70a13f99cefe (ASCII render), all under `https://forge.ui8.ai/share/`. Responsive layout rule of thumb (ale.uiux, matches our viewport matrix): mobile 4 columns with 16 px margins and bottom navigation, tablet 8 columns with list and detail side by side and a side rail, web 12 columns with a max text width; set breakpoints where the layout breaks, not by device. Game and effects references: Jolt Physics (MIT, with a WASM build in `JoltPhysics.js`, MIT) and Effekseer (MIT, with `EffekseerForWebGL`, MIT) for particle effects in 3D web projects.
-
-Reskin through theme tokens and CSS variables first. Charts: Chart.js (react-chartjs-2 in React) with accessible labels and a text/table equivalent. Motion: GSAP or Anime.js, not both; Motion or react-spring only for a concrete need. Respect `prefers-reduced-motion`, protect LCP/CLS, don't add an animation library when CSS suffices. Specialist libraries: see `toolbelt.md`.
+The component-system pick, motion libraries, design inspiration and effects references live in `ui-and-motion.md`. Read it before choosing a UI framework or adding motion. Default: Semi Design for React app, portal and admin UI; one component system and one animation library per project.
 
 ## Cloudflare speed, tags and consent (sites proxied through Cloudflare)
 
@@ -95,28 +76,7 @@ Decision tree: content/search-driven -> Astro; account areas without native need
 
 ## Optional supporting tools (add only for a named requirement)
 
-| Tool | Use |
-| --- | --- |
-| n8n | Workflow automation across APIs/webhooks |
-| Supabase / Appwrite | BaaS (pick at most one; use its auth rather than adding Better Auth) |
-| Directus | Staff admin over structured data |
-| Better Auth | Custom TypeScript app auth when the backend has none |
-| Authentik | Central SSO across several services |
-| Cloudflare R2 | Hot, frequently served files (zero egress); keep restricted files private and serve via signed URLs or an authenticated route |
-| Backblaze B2 | Cold/bulk storage: backups, archives, uploads, exports; scoped keys; immutable backups; check data-residency before storing personal data offshore |
-| Redis | Cache, queues, rate limiting, locks; Postgres stays authoritative |
-| Search | Start with Postgres full-text search (`tsvector` + GIN, `pg_trgm` for fuzzy); no extra service. Add Meilisearch (`meilisearch/meilisearch`, ~60k stars, active) when you need typo-tolerant instant search: community edition is MIT, but some enterprise features are BUSL-1.1 (check which you use); sync from Postgres, never make it the source of truth; never expose the master key to the browser, use tenant tokens or search-only keys. Typesense is GPL-3.0 (self-hosting is fine, check before bundling). Orama (Apache-2.0, ~10k stars) for small in-browser search; Pagefind (MIT, ~5.6k stars) for static-site search (Astro). Not installed or tried |
-| Vectors and queues in Postgres | pgvector (PostgreSQL licence, ~24k stars) for embeddings before adding a vector database; pg-boss (MIT, ~4k stars, active) for background jobs when Redis isn't otherwise needed. ParadeDB (AGPL-3.0, ~9.6k stars) adds BM25 search inside Postgres: AGPL, so check before using. Not installed or tried |
-| Cloudflare Web Analytics | Default cookieless analytics (no consent banner needed); off on `test.` |
-| Umami | Full analytics when needed (self-hosted or cloud) |
-| Microsoft Clarity | Free session replay and heatmaps for UX debugging, only on projects that need to see where users get stuck. It sets analytics cookies (`_clck`, `_clsk`), so it goes behind consent: add the tag through Zaraz or the consent banner and call `clarity('consent', ...)`; without a consent signal EEA/UK/CH visitors get no recordings. Mask all form inputs and payment/account screens, never record staff/admin dashboards, off on `test.`, list it in the privacy policy. Don't run it alongside PostHog replay (pick one) |
-
-| Anubis (`TecharoHQ/anubis`, MIT, ~25k stars, active) | Reverse-proxy proof-of-work check that stops AI crawlers hammering a self-hosted site (Go, sits in front of the app, e.g. in Traefik/Coolify). Use only when crawler load is a measured problem on a site not already behind Cloudflare Bot Fight Mode or Turnstile; it adds a challenge page for visitors, so exempt search-engine bots and feeds you want indexed, and test the challenge on phones. Not installed or tried |
-| Uptime Kuma | Availability monitoring, ideally outside the app's failure domain |
-| GlitchTip or PostHog | Error tracking - pick one primary; PostHog adds replay/product context |
-| Listmonk + Postal | Newsletters (Listmonk) and delivery (Postal); double opt-in, unsubscribe, bounce handling |
-| Mailpit | Mail catcher for local and `test` environments |
-| Fail2Ban (+ Fail2Ban UI) | Log-based bans on Linux hosts you administer |
+The services table (analytics, search, queues, bot protection, monitoring and similar) lives in `services.md`. Read it when a project names one of those needs.
 
 ## Secrets and credentials
 

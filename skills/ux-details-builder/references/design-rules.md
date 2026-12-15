@@ -132,6 +132,10 @@ One checklist for designing, building and reviewing UI. Each rule is a default, 
 | D6 | Round for scanning | Overviews show rounded values ($28.1K, 14%); detail views show full precision | All |
 | D7 | Tabular numbers | Changing numbers and columns use tabular figures | B |
 | D8 | Text equivalent | Every chart has accessible labels and a table or text alternative | B, R |
+| D9 | Restructure tables on phones | A phone table is not the desktop table shrunk (6 columns at 15px with sideways scroll fails); it becomes stacked rows or cards with 16px+ text and no horizontal scroll | All |
+| D10 | Rank columns by use | Keep identity (who or what), value (the number people compare) and state (status); the rest move to a second line, a detail view or a column chooser. Columns are cut by importance, not by position (the last ones) | D |
+| D11 | Two lines per row | Each phone row has two lines: name left, amount right, state and secondary info below; the key fields are never half off-screen; the row is one 44px+ tap target to its detail | All |
+| D12 | Same data, same order | Sorting, filtering and search keep working on the phone layout; numbers stay right-aligned with tabular figures; empty, loading (skeleton rows) and error states exist | B, R |
 
 ## Motion and loading
 

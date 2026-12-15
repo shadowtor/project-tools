@@ -19,6 +19,9 @@ The defaults live in `references/` so they can be edited without touching this f
 | `references/dev-tooling.md` | installing or running the baseline security/QA tools |
 | `references/claude-setup.md` | setting up Claude Code plugins, MCP servers, skills and the GSD workflow |
 | `references/claude-md-template.md` | creating or extending the project's CLAUDE.md |
+| `references/ui-and-motion.md` | choosing a component system, motion library, design inspiration or visual effects |
+| `references/services.md` | a project names an optional service: analytics, search, queues, bot protection, monitoring |
+| `references/reviewed-packs.md` | checking whether a skill, repo or tool was already vetted, or adding a new one |
 
 ## Workflow
 
