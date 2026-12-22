@@ -17,7 +17,6 @@ The author's working setup, grouped so a newcomer can start with the core and ad
 | playwright | claude-plugins-official | Browser automation and E2E |
 | chrome-devtools-mcp | claude-plugins-official | Console, network, performance from a real browser |
 | claude-code-setup | claude-plugins-official | Recommends automations for a codebase |
-| everything-claude-code | `affaan-m/everything-claude-code` | Large library of language reviewers, build resolvers, patterns |
 | ponytail | `DietrichGebert/ponytail` | Keeps solutions minimal; audits over-engineering |
 | modern-web-guidance | `GoogleChrome/modern-web-guidance` (marketplace `googlechrome`) | **Required for every web-based project.** Current web-platform guidance, Baseline browser-support data and a legacy-pattern scanner, so agents stop writing outdated JS/CSS/HTML |
 
@@ -32,13 +31,15 @@ The author's working setup, grouped so a newcomer can start with the core and ad
 
 ## Situational plugins
 
+Keep these off in `~/.claude/settings.json` and turn them on in the `.claude/settings.json` of projects that need them. Every enabled skill competes for one description budget (1% of the context window by default); once it is full, Claude sees only the names of the least-used skills and stops picking them.
+
 | Plugin | Use when |
 | --- | --- |
 | stripe | Payments/billing work |
 | medusa-dev (`medusajs/medusa-agent-skills`, marketplace `medusa`) | Medusa projects: backend modules, workflows, admin UI, storefront, plus a docs MCP. Add `ecommerce-storefront` for storefront work. Install: `/plugin marketplace add medusajs/medusa-agent-skills`, `/plugin install medusa-dev@medusa` |
 | liquid-skills | Shopify Liquid themes |
 | icons (`FortAwesome/fontawesome-agent-tools`) | Font Awesome icon workflow |
-| open-design (`feimacode/open-design-agent-kit`) | Design artifacts, critique, decks |
+| feima-design (`feimacode/open-design-agent-kit`; formerly open-design, which is now an empty stub) | Design artifacts, critique, decks |
 | solidcraft-studio (`shadowtor/solidcraft-studio`) | CAD/3D-print design work |
 | engineering-skills, engineering-advanced-skills, marketing-skills | Broad engineering and marketing skill packs |
 | cloudflare (`cloudflare/skills`) | Cloudflare Workers/product work (off by default; enable per project) |
