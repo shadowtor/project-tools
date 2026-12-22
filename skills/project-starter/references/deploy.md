@@ -1,0 +1,49 @@
+# Coolify deploy notes
+
+Working detail behind the "Hosting and deploy" defaults in `stack.md`. Shopify/Oxygen projects don't use this flow. Server names, URLs, tunnel IDs and app UUIDs don't belong in this repo; look for them in the user's CLAUDE.md or a private local skill.
+
+## Build and deploy flow
+
+GitHub-hosted Actions builds and verifies, pushes to `ghcr.io/<owner>/<repo>`, then Coolify pulls the image as a *Docker Image* resource.
+
+- **Never build on the Coolify host:** no repository builds, Nixpacks, Dockerfile builds or self-hosted Actions runner there. Builds have exhausted shared servers and caused outages. If the free allowance runs out, optimise the workflow, wait for the reset, or build on a local machine and push the image; don't buy a build server by default.
+- **Permissions:** scoped publishing rights in Actions, a read-only `read:packages` credential on the host for private images, and deploy credentials limited to trusted branch/environment jobs. Untrusted pull requests must not publish images or trigger deploys.
+- **Billing:** check current [Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [Packages](https://docs.github.com/en/billing/concepts/product-billing/github-packages) terms at setup. Keep a repo private when it needs to be; don't publish code to get free builds.
+
+## Shared workflow
+
+Use `shadowtor/ci-workflows/.github/workflows/image-deploy.yml` (public). Each repo keeps its own `verify` job plus a small caller that passes:
+
+| Input | Value |
+| --- | --- |
+| `image`, `dockerfile`, `context` | what to build |
+| `build-args` | public values only, per environment, from repo variables (`TEST_*` / `MAIN_*`) |
+| `variant` | set when build args differ per environment, so production never reuses a test image |
+| `environment` | `test` or `production`, branch-restricted, holding the deploy-only `COOLIFY_DEPLOY_TOKEN` |
+| `coolify-app-uuid` | from repo variables |
+| `sha` | rollback: pass an older commit through `workflow_dispatch` |
+
+- **Pin to the full 40-character commit SHA of the latest release, tag in a comment** (`@<sha> # vX.Y.Z`); find it with `gh release list -R shadowtor/ci-workflows`. Never `@main` or a bare tag: the workflow gets `packages: write` and, with `secrets: inherit`, every repo secret, so a moving ref would run unreviewed changes with them.
+- Add `github-actions` to the caller's `.github/dependabot.yml` and read the shared-repo diff before merging a bump.
+- **Dependabot only sees tags.** After merging a workflow change to `ci-workflows`, cut a semver release (`gh release create vX.Y.Z --target <sha>`) or callers stay silently pinned to the old one. Docs-only merges need no release.
+
+## Name what is running
+
+For Docker Image apps Coolify injects `SOURCE_COMMIT=HEAD` and no `COOLIFY_BRANCH`, so deploy notifications that read them print "unknown HEAD". Use build args instead:
+
+- The shared workflow always passes `GIT_SHA`, and passes `GIT_BRANCH` only when `variant` equals the branch name (`variant: ${{ github.ref_name }}`). A commit promoted between branches is retagged, not rebuilt, so a baked-in branch would otherwise go stale.
+- Declare `ARG GIT_SHA`, `ARG GIT_BRANCH` and matching `ENV` lines in the **final** Dockerfile stage, after the heavy layers so the cache survives. Treat empty, `unknown` or `HEAD` as absent.
+
+## Coolify gotchas
+
+- A Git/Dockerfile app can't be converted. Create a new *Docker Image* app, copy env vars (runtime-only) and scheduled tasks, move the domain with `force_domain_override`, then stop (don't delete) the old app.
+- Never start a stopped Git app again: after a config change Coolify rebuilds on the host even if the image exists.
+- Coolify keeps only 2 images per app. Keep rollback images in GHCR (`legacy-*` tag) and roll back through a pre-created Docker Image app, or hold them with a never-started container.
+
+## Networking and host protection
+
+- **Cloudflare Tunnels and Mesh connect services across hosts.** Reuse existing connectors, record source, destination, port and access policy, and test from the workload that will use the link. Don't open a public origin port just to join two services.
+- **New hostname for a restricted service, in this order:** Access application, tunnel route (keep the `http_status:404` catch-all last), proxied DNS record. That way it is never public and unlocked. If Coolify manages the host over the same tunnel, re-test SSH after editing it.
+- **Docker-published ports can bypass UFW.** Use private networks or loopback bindings, add a provider firewall, and check from outside against the intended port list ([Docker guidance](https://docs.docker.com/engine/network/packet-filtering-firewalls/)). Document exceptions such as SMTP.
+- **Fail2Ban:** keep an `sshd` jail where SSH is exposed; add others only for real services with verified log formats. Run it where its bans take effect, and test ban, expiry and unban with a recovery path open. Behind Cloudflare, confirm the real client IP is used first, and never ban a proxy or tunnel-connector address. If using Fail2Ban UI, keep it private and let only one tool own the jail config.
+- **Backups:** schedule through Coolify to an S3-compatible bucket (B2). Coolify's database backups don't cover other volumes or databases bundled inside a service, so add a dump job for those that matter.

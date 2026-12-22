@@ -102,6 +102,8 @@ Mail transport is chosen by environment variables only (`SMTP_HOST/PORT/USER/PAS
 
 ## Hosting and deploy
 
+Read `deploy.md` before setting up or changing a deploy: shared workflow, Coolify gotchas, tunnels, host protection.
+
 - Build in GitHub-hosted Actions, push an image to GHCR (commit-SHA tag + moving branch tag), and have the host pull the finished image; deploy only after verification and publishing succeed. Keep builds off shared production servers.
 - Design for the free allowance (public repos free; private repos share plan minutes); cache, cancel superseded runs, short artifact retention, no surprise overages.
 - Build-time public variables as build args; runtime secrets in the host's secret store; never in the repo or the frontend bundle. Pin third-party actions and reusable workflows to full commit SHAs, with Dependabot for `github-actions`.

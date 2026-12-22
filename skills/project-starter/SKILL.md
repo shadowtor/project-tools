@@ -15,6 +15,7 @@ The defaults live in `references/` so they can be edited without touching this f
 | Reference | Read it when |
 | --- | --- |
 | `references/stack.md` | choosing architecture, UI, database, auth, storage, email, hosting, deploy flow |
+| `references/deploy.md` | setting up or changing a Coolify deploy, GitHub Actions image build, tunnel route or host firewall |
 | `references/toolbelt.md` | a project needs a specific capability (forms, 3D, maps, tables, animation, perf testing) |
 | `references/dev-tooling.md` | installing or running the baseline security/QA tools |
 | `references/claude-setup.md` | setting up Claude Code plugins, MCP servers, skills and the GSD workflow |
