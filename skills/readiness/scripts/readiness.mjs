@@ -125,10 +125,10 @@ export async function main(argv, { cwd = process.cwd(), log = console.log } = {}
   if (!(Number.isInteger(max) && max > 0)) throw new Error("--max must be a whole number above 0");
 
   const sha = git("rev-parse", "HEAD");
-  const dirty = () => git("status", "--porcelain", "--untracked-files=no");
+  const dirty = () => git("status", "--porcelain", "--untracked-files=all");
   const before = dirty();
   const startedAt = new Date().toISOString();
-  const dir = join(root, `${startedAt.slice(0, 19).replace(/[:T]/g, "-")}-${sha.slice(0, 7)}`);
+  const dir = join(root, `${startedAt.slice(0, 23).replace(/[:T.]/g, "-")}-${sha.slice(0, 7)}`);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(root, ".gitignore"), "*\n");
   log(`${lanes.length} lanes on ${sha.slice(0, 7)}, up to ${max} at once`);
@@ -145,7 +145,7 @@ export async function main(argv, { cwd = process.cwd(), log = console.log } = {}
   writeFileSync(join(dir, "report.md"), reportText(run));
   writeFileSync(latest, JSON.stringify(run, null, 1));
   log(`${run.status}: ${join(dir, "report.md")}`);
-  if (moved) log("the code changed while checks were running, so this result proves nothing; run it in a separate worktree");
+  if (moved) log("the code changed while checks were running, so this result proves nothing; run it in a separate worktree, and git-ignore any files the checks create");
   return { READY: 0, PARTIAL: 3 }[run.status] ?? 1;
 }
 

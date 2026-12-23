@@ -54,6 +54,11 @@ test("end to end: pass, fail, timeout, --failed and stale", async (t) => {
   write([{ name: "ok", run: 'node -e "console.log(process.env.HI)"', env: { HI: "hello" } }]); commit();
   assert.equal(await run(), 0);
   assert.match(readFileSync(latest().results[0].log, "utf8"), /hello/);
+  const first = latest().results[0].log;
+  writeFileSync(join(cwd, "new.js"), ""); // a new file is not in the commit, so the commit is not proven
+  assert.equal(await run(), 3);
+  assert.notEqual(latest().results[0].log, first);
+  rmSync(join(cwd, "new.js"));
 
   write([{ name: "ok", run: "node -e 0" }, { name: "bad", run: 'node -e "process.exit(4)"' }, { name: "slow", run: 'node -e "setTimeout(()=>{},20000)"', timeoutMin: 0.02 }]); commit();
   assert.equal(await run(), 1);

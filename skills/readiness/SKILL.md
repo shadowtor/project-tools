@@ -21,7 +21,7 @@ Results go to `.readiness/` (it ignores itself in git): one log per check, and `
 | Result | Exit | Meaning |
 | --- | --- | --- |
 | READY | 0 | Every check passed, on one clean commit |
-| PARTIAL | 3 | What ran passed, but it was a subset or the tree had uncommitted changes |
+| PARTIAL | 3 | What ran passed, but it was a subset or the tree had uncommitted or new files |
 | NOT READY | 1 | Something failed or timed out |
 | STALE | 1 | The code changed during the run, so it proves nothing |
 | (error) | 2 | The config or the arguments are wrong |
@@ -64,7 +64,7 @@ Create `readiness.config.json` in the project root from checks that already exis
 - **`timeoutMin`:** 30 by default.
 - **`maxParallel`:** a ceiling. The runner goes lower when memory is short (about 1.5 GB per check). `--max` overrides both.
 - **Secrets:** never in this file. Checks inherit the shell's environment.
-- Every command must exit non-zero when its check fails, and must not edit tracked files.
+- Every command must exit non-zero when its check fails, must not edit tracked files, and must write its output to a git-ignored folder.
 
 Before running browser checks side by side, look for:
 
