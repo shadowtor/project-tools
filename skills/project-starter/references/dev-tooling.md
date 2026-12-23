@@ -24,7 +24,7 @@ Do these one at a time. Skip any that don't apply and say why. Report findings b
 ## Pre-commit and CI conventions
 
 - Keep hooks fast: gitleaks on staged changes only; heavier scans (Trivy, Semgrep, ZAP) belong in CI or on demand.
-- CI: run unit tests and these scans in GitHub Actions on GitHub-hosted runners; pin third-party actions to full SHAs; enable Dependabot for `github-actions` and the package ecosystem.
+- CI: run unit tests and these scans in GitHub Actions, on self-hosted runners for private repos and GitHub-hosted for public ones (see `deploy.md`); pin third-party actions to full SHAs; enable Dependabot for `github-actions` and the package ecosystem.
 - Don't run builds on shared production hosts.
 
 ## Final report table

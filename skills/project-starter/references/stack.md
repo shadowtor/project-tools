@@ -96,15 +96,19 @@ Default: **self-hosted Infisical** (run as a Coolify service, one shared instanc
 - One storage owner per file flow; split R2 vs B2 by access pattern, not by project.
 - Uptime checks reachability; error tracking captures exceptions; don't collect exceptions twice by default.
 
+## Error tracking
+
+Every deployed app reports to GlitchTip through a Sentry-compatible SDK, server and browser sides. Use one GlitchTip project per app and environment (`<app>-test`, `<app>-production`), with the DSN set by environment variable. Strip personal data before sending. Setup is done when a deliberate error shows up in the right project. At the end of each phase and after each release, read the unresolved issues, fix the root cause, and resolve an issue only once the fix is deployed.
+
 ## Email
 
-Mail transport is chosen by environment variables only (`SMTP_HOST/PORT/USER/PASS/SECURE`, `MAIL_FROM`); code never branches on environment. Local and `test` send to Mailpit and never receive production credentials; production uses the real SMTP service. Mailpit can't prove deliverability: before launch, configure SPF, DKIM, DMARC, return-path and PTR, send to an owned inbox, and confirm bounces are handled.
+Mail transport is chosen by environment variables only (`SMTP_HOST/PORT/USER/PASS/SECURE`, `MAIL_FROM`); code never branches on environment. Local and `test` send to Mailpit and never receive production credentials; production uses the real SMTP service. Check mail through Mailpit's API (arrival, links, HTML rendering, plain-text part) instead of asking the developer to look. Mailpit can't prove deliverability: before launch, configure SPF, DKIM, DMARC, return-path and PTR, send to an owned inbox, and confirm bounces are handled.
 
 ## Hosting and deploy
 
 Read `deploy.md` before setting up or changing a deploy: shared workflow, Coolify gotchas, tunnels, host protection.
 
-- Build in GitHub-hosted Actions, push an image to GHCR (commit-SHA tag + moving branch tag), and have the host pull the finished image; deploy only after verification and publishing succeed. Keep builds off shared production servers.
+- Build in GitHub Actions on self-hosted runners for private repos (GitHub-hosted for public ones; see `deploy.md`), push an image to GHCR (commit-SHA tag + moving branch tag), and have the host pull the finished image; deploy only after verification and publishing succeed. Keep builds off shared production servers.
 - Design for the free allowance (public repos free; private repos share plan minutes); cache, cancel superseded runs, short artifact retention, no surprise overages.
 - Build-time public variables as build args; runtime secrets in the host's secret store; never in the repo or the frontend bundle. Pin third-party actions and reusable workflows to full commit SHAs, with Dependabot for `github-actions`.
 - Default-deny inbound on new Linux hosts; SSH keys only, no password or root login; verify real exposure (Docker-published ports can bypass host firewalls); keep databases and queues on private networks; protect admin UIs with SSO/Access.
