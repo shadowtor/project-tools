@@ -23,6 +23,7 @@ Use `shadowtor/ci-workflows/.github/workflows/image-deploy.yml` (public). Each r
 | `coolify-app-uuid` | from repo variables |
 | `sha` | rollback: pass an older commit through `workflow_dispatch` |
 
+- **Build while the tests run** (needs the release that adds `build-only`; check the shared repo's README). Call the workflow twice: a `build` job with `build-only: true` beside `verify`, then the deploying job with `needs: [verify, build]`, which reuses that image. Give both jobs the same build inputs. Use `cache-mode: min` if exporting the cache is slow.
 - **Pin to the full 40-character commit SHA of the latest release, tag in a comment** (`@<sha> # vX.Y.Z`); find it with `gh release list -R shadowtor/ci-workflows`. Never `@main` or a bare tag: the workflow gets `packages: write` and, with `secrets: inherit`, every repo secret, so a moving ref would run unreviewed changes with them.
 - Add `github-actions` to the caller's `.github/dependabot.yml` and read the shared-repo diff before merging a bump.
 - **Dependabot only sees tags.** After merging a workflow change to `ci-workflows`, cut a semver release (`gh release create vX.Y.Z --target <sha>`) or callers stay silently pinned to the old one. Docs-only merges need no release.

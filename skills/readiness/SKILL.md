@@ -1,6 +1,6 @@
 ---
 name: readiness
-description: Run a project's readiness, pre-release or pre-deploy checks in parallel instead of one after another - scripts side by side through a bundled runner, review work through report-only subagents, one report at the end. Also sets up a project's readiness.config.json and finds what is slow in its CI. Use whenever the user asks for a readiness check, release gate, pre-deploy or go-live tests, a full test pass, "is this ready to ship", or says those checks take too long.
+description: Run a project's readiness, pre-release or pre-deploy checks in parallel instead of one after another - scripts side by side through a bundled runner, review work through report-only subagents, one report at the end. Also sets up a new or existing project's readiness.config.json, rolls the system out across many projects and shows which are done, and finds what is slow in CI. Use whenever the user asks for a readiness check, release gate, pre-deploy or go-live tests, a full test pass, "is this ready to ship", says those checks take too long, or wants to "set up readiness" or "roll out readiness to my other projects".
 ---
 
 # Readiness
@@ -40,6 +40,8 @@ Results go to `.readiness/` (it ignores itself in git): one log per check, and `
 Report the result, the commit, total time against the one-after-another time, and anything not checked. Report a failure as a failure: don't rerun a check until it happens to pass. If it passes on a second run with nothing changed, say it is flaky.
 
 ## Setting up a project
+
+Follow `references/setup.md` for one project, new or existing. To move many existing projects over, or see which are done, follow `references/rollout.md`.
 
 Create `readiness.config.json` in the project root from checks that already exist: package scripts, CI jobs, release docs. Don't invent new ones unless asked.
 

@@ -35,7 +35,7 @@ Ask in plain language, or name the skill:
 - "Audit my codebase for security holes, report first" -> `security-holes-audit`
 - "Make this feel more premium" -> `ux-details-builder`
 - "My CLAUDE.md is bloated" -> `claude-md-cleanup`
-- "Run the readiness checks" -> `readiness`
+- "Run the readiness checks", "Set up readiness here" or "Roll out readiness to my other projects" -> `readiness`
 
 ## Notes
 
