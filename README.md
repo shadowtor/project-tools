@@ -9,6 +9,7 @@ Agent skills for starting, auditing and polishing software projects. Each skill 
 | [`security-holes-audit`](skills/security-holes-audit) | Report-first audit against 40 common security holes; fixes only what you approve, one at a time |
 | [`ux-details-builder`](skills/ux-details-builder) | Checks 20 premium UX details and builds the ones that fit, respecting reduced motion |
 | [`claude-md-cleanup`](skills/claude-md-cleanup) | Keep/cut table for every line of a CLAUDE.md, applied only after approval |
+| [`readiness`](skills/readiness) | Runs a project's release checks in parallel on one commit, with report-only review agents and a single report |
 
 ## Install
 
@@ -34,6 +35,7 @@ Ask in plain language, or name the skill:
 - "Audit my codebase for security holes, report first" -> `security-holes-audit`
 - "Make this feel more premium" -> `ux-details-builder`
 - "My CLAUDE.md is bloated" -> `claude-md-cleanup`
+- "Run the readiness checks", "Set up readiness here" or "Roll out readiness to my other projects" -> `readiness`
 
 ## Notes
 

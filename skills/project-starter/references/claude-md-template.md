@@ -69,7 +69,7 @@ Goal: fewer manual checks by the developer. When spawning a sub-agent, give it t
 
 ## Testing scope
 - Per phase: keep E2E narrow - a smoke pass over the main pages plus E2E only for flows the phase touched. Unit tests for logic stay as they are.
-- Run the full E2E suite at release gates (PR open/finalise, milestone completion, pre-production deploy).
+- Run the full E2E suite at release gates (PR open/finalise, milestone completion, pre-production deploy). Use the `readiness` skill so independent checks run in parallel.
 - If a phase breaks something outside its scope, add the covering E2E test then.
 - E2E runs against the deployed `test.<domain>` environment, not a local dev server; unit tests run locally. If the test deploy is stale or unreachable, fix it rather than falling back to local and calling it verified.
 

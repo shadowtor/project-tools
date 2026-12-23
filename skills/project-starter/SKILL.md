@@ -46,6 +46,8 @@ Follow `references/dev-tooling.md` item by item. Hard rules that apply to every 
 - Show findings before fixing anything; never rotate keys or touch production without asking.
 - Analytics (Umami) belongs on a server, not in the repo: write the steps and don't run them.
 
+Then set up the release checks: follow the sibling `readiness` skill's `references/setup.md`, so the tests and the scans above run in parallel from one `readiness.config.json`. On a new project this is short; it grows with the project.
+
 ### 5. Baseline review phase
 Create a phase (a GSD phase if the project uses GSD, otherwise a `docs/baseline-audit.md` checklist) that runs, against the current codebase: the tool scans (for web projects including `npx modern-web-guidance@latest legacy-scan .`), plus the sibling skills from this repository where they apply - `security-holes-audit`, `app-legal-risk-audit`, `ux-details-builder`, and `claude-md-cleanup` - and ends with a fix/add/change list for the user to approve.
 

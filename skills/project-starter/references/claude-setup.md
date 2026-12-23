@@ -63,7 +63,7 @@ Keep these off in `~/.claude/settings.json` and turn them on in the `.claude/set
 | security-audit | local skill | Full multi-phase security audit (heavy; offered at release gates) |
 | project-stack | superseded by `project-starter` | Stack defaults |
 | open-source-standards | based on opensource.guide | Community files, licensing, security settings for public repos |
-| This repo's skills | `app-legal-risk-audit`, `security-holes-audit`, `ux-details-builder`, `claude-md-cleanup`, `project-starter` | Audits and builders |
+| This repo's skills | `app-legal-risk-audit`, `security-holes-audit`, `ux-details-builder`, `claude-md-cleanup`, `readiness`, `project-starter` | Audits, builders and release checks |
 
 ## Reviewed skill packs, candidates and instruction hygiene
 
