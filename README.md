@@ -10,6 +10,8 @@ Agent skills for starting, auditing and polishing software projects. Each skill 
 | [`ux-details-builder`](skills/ux-details-builder) | Checks 20 premium UX details and builds the ones that fit, respecting reduced motion |
 | [`claude-md-cleanup`](skills/claude-md-cleanup) | Keep/cut table for every line of a CLAUDE.md, applied only after approval |
 | [`readiness`](skills/readiness) | Runs a project's release checks in parallel on one commit, with report-only review agents and a single report |
+| [`git-pushing`](skills/git-pushing) | Commits and pushes safely: stages by name, checks for secrets, writes a conventional message, stays off the default branch |
+| [`changelog-generator`](skills/changelog-generator) | Writes `CHANGELOG.md`, version bumps and release notes from git history, in plain language |
 
 ## Install
 
@@ -36,6 +38,8 @@ Ask in plain language, or name the skill:
 - "Make this feel more premium" -> `ux-details-builder`
 - "My CLAUDE.md is bloated" -> `claude-md-cleanup`
 - "Run the readiness checks", "Set up readiness here" or "Roll out readiness to my other projects" -> `readiness`
+- "Commit and push this" -> `git-pushing`
+- "Add a changelog", "Write the release notes" -> `changelog-generator`
 
 ## Notes
 
