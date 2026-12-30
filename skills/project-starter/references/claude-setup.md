@@ -4,14 +4,12 @@ The author's working setup, grouped so a newcomer can start with the core and ad
 
 ## Core plugins
 
+Each of these is switched on globally. Everything else stays off until a project needs it.
+
 | Plugin | Marketplace (repo) | Why |
 | --- | --- | --- |
 | superpowers | claude-plugins-official (`anthropics/claude-plugins-official`) | Process skills: brainstorming, plans, TDD, debugging, verification |
-| skill-creator | claude-plugins-official | Build and share skills like the ones in this repo |
 | context7 | claude-plugins-official | Current library docs instead of stale memory |
-| github | claude-plugins-official | PRs, issues, repo operations |
-| feature-dev | claude-plugins-official | Explorer/architect/reviewer agents for features |
-| code-review | claude-plugins-official | Review a diff or PR |
 | security-guidance | claude-plugins-official | Security reminders while editing |
 | frontend-design | claude-plugins-official | Distinctive, non-generic UI |
 | playwright | claude-plugins-official | Browser automation and E2E |
@@ -35,6 +33,9 @@ Keep these off in `~/.claude/settings.json` and turn them on in the `.claude/set
 
 | Plugin | Use when |
 | --- | --- |
+| skill-creator | Building or testing a skill |
+| github | Only where the `gh` CLI isn't available; `gh` does the same with nothing extra loaded |
+| feature-dev, code-review | Projects not using GSD, which has its own planner, reviewer and verifier agents |
 | stripe | Payments/billing work |
 | medusa-dev (`medusajs/medusa-agent-skills`, marketplace `medusa`) | Medusa projects: backend modules, workflows, admin UI, storefront, plus a docs MCP. Add `ecommerce-storefront` for storefront work. Install: `/plugin marketplace add medusajs/medusa-agent-skills`, `/plugin install medusa-dev@medusa` |
 | liquid-skills | Shopify Liquid themes |
@@ -61,9 +62,13 @@ Keep these off in `~/.claude/settings.json` and turn them on in the `.claude/set
 | Hallmark | github.com/nutlope/hallmark | Anti-AI-slop design review |
 | Graphify | github.com/Graphify-Labs/graphify (Apache-2.0, `/graphify`) | Turn a codebase, docs, schemas and PDFs into a queryable knowledge graph with local AST parsing; run it first when onboarding an existing repo |
 | security-audit | local skill | Full multi-phase security audit (heavy; offered at release gates) |
-| project-stack | superseded by `project-starter` | Stack defaults |
+| project-stack | private local skill | Your own server addresses and shared services; stack choices come from `project-starter` |
 | open-source-standards | based on opensource.guide | Community files, licensing, security settings for public repos |
-| This repo's skills | `app-legal-risk-audit`, `security-holes-audit`, `ux-details-builder`, `claude-md-cleanup`, `readiness`, `project-starter` | Audits, builders and release checks |
+| This repo's skills | `app-legal-risk-audit`, `security-holes-audit`, `ux-details-builder`, `claude-md-cleanup`, `readiness`, `git-pushing`, `changelog-generator`, `project-starter` | Audits, builders, release checks, commits and changelogs |
+
+### Keep the skill list short
+
+Only a limited amount of skill description text reaches Claude. When too many skills are installed, some appear by name only and are rarely picked. Every few months, count which skills were actually invoked and move the unused ones out of `~/.claude/skills`, or into the projects that need them. Candidates are single-library skills (3D engines, scroll and animation libraries) and duplicates of a plugin that is already on.
 
 ## Reviewed skill packs, candidates and instruction hygiene
 
@@ -78,6 +83,7 @@ The long vetting table (what we reviewed, licences, verdicts), the list of unvet
 | playwright | Browser automation | Via plugin |
 | idea-reality (`mnemox-ai/idea-reality-mcp`, MIT) | Pre-build reality check: scans GitHub, HN, npm, PyPI and Product Hunt for existing competitors | `claude mcp add idea-reality -- uvx idea-reality-mcp`. Run it when starting a new project to test usefulness and find an underserved niche before planning |
 | coolify | Operate a self-hosted Coolify (deploys, logs, env vars) | Needs the user's Coolify URL and token; keep tokens out of the repo |
+| cloudflare-api | DNS, tunnels, Access and Turnstile through the Cloudflare API | Connector on claude.ai. Check which account and permissions it has |
 | netdata | Infra metrics and alerts | Optional, for self-hosted infra |
 | blender | 3D modelling via Blender | Optional, for 3D projects |
 
