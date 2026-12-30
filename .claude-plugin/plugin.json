@@ -1,6 +1,6 @@
 {
   "name": "project-tools",
-  "description": "Skills for starting, auditing and polishing projects: project starter stack, legal-risk audit, security-holes audit, UX details builder, CLAUDE.md cleanup, parallel readiness checks, safe commit and push, changelogs and release notes.",
+  "description": "Skills for starting, auditing and polishing projects: project starter stack, legal-risk audit, security-holes audit, UX details builder, design taste, CLAUDE.md cleanup, parallel readiness checks, safe commit and push, changelogs and release notes.",
   "author": { "name": "shadowtor" },
   "license": "MIT",
   "skills": "./skills"
