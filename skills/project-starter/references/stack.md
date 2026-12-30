@@ -17,6 +17,8 @@ Preserve an existing project's architecture. Record the selected stack, exceptio
 | Mobile with a justified exception | Flutter, or native Swift/Kotlin | Only for a documented reason (existing codebase, deep platform needs) |
 | Internal/data-heavy app | Next.js + Mantine, or Directus | Directus when a DB admin UI + APIs is enough |
 | Ecommerce | Shopify; Hydrogen + Oxygen for custom headless | Keep products, checkout, payments, orders in Shopify |
+| Shopify app (embedded in the admin) | Shopify's React Router template + PostgreSQL + Drizzle + pg-boss, separate `web` and `worker` containers on Coolify | Verify webhook signatures and handle the privacy webhooks; App Bridge and Polaris web components for the UI |
+| Discord bot | Node + discord.js + PostgreSQL when it stores anything | One container; no website launch rules |
 | Ecommerce Shopify can't serve (custom B2B, marketplace, multi-vendor, complex multi-region, own the data, no per-transaction/app fees) | Medusa (self-hosted on Coolify) + PostgreSQL + Redis, Next.js storefront | Documented reason required; Medusa owns commerce data and its migrations. Use only the MIT-licensed parts - Enterprise Edition materials need a paid licence |
 | Existing WordPress | WordPress (+ WooCommerce if needed) | Preserve existing investment and plugins |
 | Desktop application (speed-critical or local-first) | Rust + Tauri, web UI (React + Tailwind + shadcn) in the webview | Rust owns the performance-critical and OS-facing code; verify current Tauri/plugin support at setup. Use Electron only for a documented compatibility need |
@@ -28,16 +30,16 @@ Preserve an existing project's architecture. Record the selected stack, exceptio
 | --- | --- | --- |
 | **Next.js** | Any authenticated web app, SaaS, portal, dashboard; Payload-backed apps; the web half of a web + mobile product | Content-led marketing sites (use Astro) |
 | **Rust** | Desktop apps (via Tauri), CLIs, and performance- or memory-critical services and libraries; native modules/WASM where JS is the measured bottleneck | CRUD web apps and anything where JS/TS is fast enough - the build and hiring cost isn't worth it |
-| **Semi Design** | First pick for React app, portal and admin UI (after the spike in "UI and motion") | Mixing with shadcn or Mantine in one frontend |
-| **Tailwind + shadcn/ui** | Custom or brand-led React UI when Semi doesn't fit (Next.js, Tauri webview); Tailwind alone (+ daisyUI) for Astro | Mantine-based admin tools (don't mix systems) |
+| **Blood** (trial) | Test apps only, where a fast compiled language might beat Rust or TypeScript; see `reviewed-packs.md` | Production, real data, secrets, auth or anything public until it reaches 1.0 and has been audited |
+| **Tailwind + shadcn/ui** | Default React UI (Next.js, Tauri webview); Tailwind + daisyUI for Astro. Other systems and when to pick them: `ui-and-motion.md` | A second component system in the same frontend |
 | **Node.js** | Production runtime for Next.js and most server code (latest LTS, pinned in `.nvmrc`, `engines`, Dockerfile, CI) | - |
-| **Bun** (preferred for speed) | Package manager (`bun install`), script and task runner, test runner, standalone services/workers/CLIs that don't depend on Node-only APIs | Production runtime for Next.js unless verified end to end (build, deploy image, native deps, Docker); keep the Node LTS pin as the fallback and record the decision |
+| **Bun** (first choice) | Installs (`bun install`), scripts and tasks in new repos, for faster builds; also standalone services, workers and CLIs that don't depend on Node-only APIs. Commit `bun.lock` and use `bun install --frozen-lockfile` in CI and Docker | Production runtime for Next.js unless verified end to end (build, image, native packages); Node LTS stays the runtime. Fall back to npm, or pnpm for monorepos, when a package or tool fails under Bun, and record why. Move an existing repo over only as its own change, with a full build and test run |
 | **PostgreSQL** | Default store for all custom application data | Caching, queues, ephemeral state (Redis) |
 | **Drizzle ORM** (default) / **Prisma** | Type-safe access to a schema the app owns. Drizzle for SQL-close control and light runtime; Prisma when the project already uses it or its migration/Studio workflow is wanted | Both on one schema - one ORM and one migration owner per database; neither over CMS-managed tables |
-| **Redis** | Rate limiting, background jobs/queues, locks, sessions, caches - only once a concrete need appears | Authoritative business records (Postgres) |
+| **Redis** | Caching, shared rate limits, locks, sessions, pub/sub, and high-volume queues (BullMQ), once a concrete need appears | Authoritative records (Postgres). Ordinary background jobs start on pg-boss, which needs no extra service |
 | **React Native + Expo** | iOS/Android apps, optionally alongside a Next.js web app sharing one backend and Zod/TypeScript contracts | Content sites and desktop apps |
 
-Rule of thumb: Next.js + Postgres + Drizzle on Bun tooling (Node LTS at runtime) is the default web-app path; add Redis when rate limits or queues are needed; add Expo for mobile; reach for Rust when the product is a desktop app or has a measured performance hotspot.
+Rule of thumb: Next.js + Postgres + Drizzle on Node LTS is the default web-app path, with Bun for installs and scripts; run background jobs with pg-boss; add Redis when caching, shared rate limits, pub/sub or heavy queues need it; add Expo for mobile; reach for Rust when the product is a desktop app or has a measured performance hotspot.
 
 ## Core technologies
 
@@ -54,7 +56,7 @@ Rule of thumb: Next.js + Postgres + Drizzle on Bun tooling (Node LTS at runtime)
 
 ## UI and motion
 
-The component-system pick, motion libraries, design inspiration and effects references live in `ui-and-motion.md`. Read it before choosing a UI framework or adding motion. Default: Semi Design for React app, portal and admin UI; one component system and one animation library per project.
+Component systems, icons, motion and charts live in `ui-and-motion.md`; read it before choosing a UI framework or adding motion. Design ideas and assets are in `inspiration.md`. Default: Tailwind + shadcn/ui for React (Semi Design is the alternative), daisyUI for Astro; one component system, icon set and animation library per project.
 
 ## Cloudflare speed, tags and consent (sites proxied through Cloudflare)
 
