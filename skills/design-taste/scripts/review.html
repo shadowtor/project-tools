@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Love or pass</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#ececea, #161718);
+    --panel: light-dark(#fbfbfa, #212325);
+    --ink: light-dark(#1b1c1e, #ededeb);
+    --muted: light-dark(#5b5e63, #a5a8ad);
+    --line: light-dark(#c9cac8, #3c3f43);
+    --love: light-dark(#176b45, #7fd6a8);
+    --on-love: light-dark(#fff, #0d2419);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--bg); color: var(--ink); font: 1rem/1.45 system-ui, sans-serif; }
+  [hidden] { display: none !important; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: max(.5rem, env(safe-area-inset-top)) 1rem .5rem; }
+  h1 { font-size: 1rem; margin: 0; }
+  #count { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+  main { min-height: 0; padding: 0 1rem; display: grid; place-items: center; }
+  #shot { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border: 1px solid var(--line); border-radius: 6px; }
+  footer { padding: .75rem 1rem max(.75rem, env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--line); }
+  .bar { max-width: 44rem; margin: auto; display: grid; gap: .625rem; }
+  label { font-size: .875rem; color: var(--muted); display: grid; gap: .25rem; }
+  input, textarea { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: .625rem .75rem; }
+  .votes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .625rem; }
+  button { font: inherit; font-weight: 600; min-height: 48px; padding: 0 1rem; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+  button.main { background: var(--love); border-color: var(--love); color: var(--on-love); }
+  button.plain { border-color: transparent; color: var(--muted); }
+  button:disabled { opacity: .4; cursor: default; }
+  :focus-visible { outline: 3px solid var(--love); outline-offset: 2px; }
+  #done { width: 100%; max-width: 44rem; display: grid; gap: .75rem; }
+  #done h2, #done p { margin: 0; }
+  textarea { height: 40dvh; resize: none; font: .875rem/1.5 ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <span id="count" aria-live="polite"></span>
+  <button class="plain" id="back" type="button">Back</button>
+</header>
+<main>
+  <img id="shot" alt="">
+  <section id="done" hidden>
+    <h2>All voted</h2>
+    <p>Copy your results and paste them back to Claude.</p>
+    <textarea id="out" readonly aria-label="Results"></textarea>
+    <button class="main" id="copy" type="button">Copy results</button>
+  </section>
+</main>
+<footer>
+  <form class="bar" id="bar">
+    <label>What do you like or dislike about it? (optional)
+      <input id="why" maxlength="300" autocomplete="off" enterkeyhint="done">
+    </label>
+    <div class="votes">
+      <button type="button" data-v="skip">Skip</button>
+      <button type="button" data-v="pass">Pass</button>
+      <button type="button" data-v="love">Love</button>
+    </div>
+  </form>
+</footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+  const { site, items } = JSON.parse(document.getElementById("data").textContent);
+  const $ = (id) => document.getElementById(id);
+  const key = "taste:" + site + ":" + items.map((i) => i.name).join("|");
+  let votes = {}, at = 0;
+  // Storage can be blocked for local files; voting still works, it just won't survive a reload.
+  try { votes = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+  at = items.findIndex((i) => !votes[i.name]);
+  if (at < 0) at = items.length;
+
+  function results() {
+    const list = (v) => items.filter((i) => votes[i.name]?.vote === v)
+      .map((i) => "- " + i.name + (votes[i.name].why ? ": " + votes[i.name].why : "")).join("\n") || "- none";
+    return `Design votes for ${site}\n\nLove\n${list("love")}\n\nPass\n${list("pass")}\n\nSkip\n${list("skip")}`;
+  }
+  function show() {
+    const end = at >= items.length;
+    $("title").textContent = "Love or pass: " + site;
+    $("count").textContent = end ? "" : `${at + 1} of ${items.length}`;
+    $("back").disabled = at === 0;
+    $("shot").hidden = $("bar").parentElement.hidden = end;
+    $("done").hidden = !end;
+    if (end) { $("out").value = results(); return; }
+    $("shot").src = items[at].src;
+    $("shot").alt = "Design: " + items[at].name;
+    $("why").value = votes[items[at].name]?.why || "";
+  }
+  function vote(v) {
+    votes[items[at].name] = { vote: v, why: $("why").value.trim() };
+    try { localStorage.setItem(key, JSON.stringify(votes)); } catch {}
+    at++;
+    show();
+  }
+  $("bar").addEventListener("click", (e) => { if (e.target.dataset.v) vote(e.target.dataset.v); });
+  $("bar").addEventListener("submit", (e) => { e.preventDefault(); $("why").blur(); });
+  $("back").addEventListener("click", () => { at--; show(); });
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("out").value); }
+    catch { $("out").select(); document.execCommand("copy"); }
+    $("copy").textContent = "Copied";
+  });
+  show();
+</script>
+</body>
+</html>
