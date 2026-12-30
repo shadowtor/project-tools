@@ -24,7 +24,7 @@ Copy only what the design needs and restyle it to the brand tokens. Anything usi
 
 - **Components:** Componentry (animated React, via the shadcn CLI or MCP), Kexsio (heroes, backgrounds, buttons, text), dqnamo lab (small interface studies; no licence stated, ideas only).
 - **Loaders:** Loading UI, loading.dev (`npm install loading-dev`, React 19+). They support the skeleton rule, they don't replace it.
-- **3D projects only:** ThreeUI (Three.js components and shaders), Glass3D (glass effects), Jolt Physics (`JoltPhysics.js`, MIT), Effekseer (`EffekseerForWebGL`, MIT, particles).
+- **3D projects only:** ThreeUI (Three.js components and shaders), Glass3D (glass effects), Jolt Physics (`JoltPhysics.js`, MIT), Effekseer (`EffekseerForWebGL`, MIT, particles). To rig a model for animation: the Blender MCP (`rig_model`) first; SkinTokens (`VAST-AI-Research/SkinTokens`, MIT, replaces UniRig) needs an NVIDIA card with 14 GB or more, or its Hugging Face demo, which uploads the model, so never private client work. Not tried yet.
 - **Page transitions:** native view transitions first (`modern-web-guidance`); SSGOI only where they fall short.
 - **Hand-drawn or sketch style:** Rough.js, Manim (maths), sakuga-vfx, pixelfx, huashu-art-motion, anidoodle, papercraft. Names seen on screen, not verified.
 
