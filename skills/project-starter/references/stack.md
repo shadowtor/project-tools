@@ -18,28 +18,39 @@ Preserve an existing project's architecture. Record the selected stack, exceptio
 | Internal/data-heavy app | Next.js + Mantine, or Directus | Directus when a DB admin UI + APIs is enough |
 | Ecommerce | Shopify; Hydrogen + Oxygen for custom headless | Keep products, checkout, payments, orders in Shopify |
 | Shopify app (embedded in the admin) | Shopify's React Router template + PostgreSQL + Drizzle + pg-boss, separate `web` and `worker` containers on Coolify | Verify webhook signatures and handle the privacy webhooks; App Bridge and Polaris web components for the UI |
-| Discord bot | Node + discord.js + PostgreSQL when it stores anything | One container; no website launch rules |
+| Discord bot | Follow the language order below; discord.js on Bun when its features are needed. PostgreSQL when it stores anything | One container; no website launch rules |
 | Ecommerce Shopify can't serve (custom B2B, marketplace, multi-vendor, complex multi-region, own the data, no per-transaction/app fees) | Medusa (self-hosted on Coolify) + PostgreSQL + Redis, Next.js storefront | Documented reason required; Medusa owns commerce data and its migrations. Use only the MIT-licensed parts - Enterprise Edition materials need a paid licence |
 | Existing WordPress | WordPress (+ WooCommerce if needed) | Preserve existing investment and plugins |
 | Desktop application (speed-critical or local-first) | Rust + Tauri, web UI (React + Tailwind + shadcn) in the webview | Rust owns the performance-critical and OS-facing code; verify current Tauri/plugin support at setup. Use Electron only for a documented compatibility need |
-| Bot, worker, automation, service with no frontend | Appropriate runtime + Docker | Skip website launch rules |
+| Bot, worker, automation, service with no frontend | Rust first (language order below) + Docker | Skip website launch rules |
+
+## Language order
+
+For new code whose language is ours to choose (services, APIs, workers, CLIs, bots, desktop apps, WASM modules), take the first that fits:
+
+1. **Rust**: the default.
+2. **Blood**: test apps only while it is pre-1.0, next to or instead of a Rust version, to learn how it does. Rules in the table below.
+3. **Bun** with TypeScript: when Rust and Blood don't suit, for example when the work depends on a JavaScript library or framework.
+4. **Node.js with npm** (pnpm for monorepos): last resort, when a package or tool fails under Bun. Record what failed.
+
+A framework that needs JavaScript settles the question: Astro, Next.js, Expo and Shopify projects stay in TypeScript, with Bun for installs and scripts and Node LTS as the Next.js production runtime. Don't rewrite existing projects to follow this order.
 
 ## Where to use the preferred technologies
 
 | Technology | Use it for | Don't use it for |
 | --- | --- | --- |
 | **Next.js** | Any authenticated web app, SaaS, portal, dashboard; Payload-backed apps; the web half of a web + mobile product | Content-led marketing sites (use Astro) |
-| **Rust** | Desktop apps (via Tauri), CLIs, and performance- or memory-critical services and libraries; native modules/WASM where JS is the measured bottleneck | CRUD web apps and anything where JS/TS is fast enough - the build and hiring cost isn't worth it |
-| **Blood** (trial) | Test apps only, where a fast compiled language might beat Rust or TypeScript; see `reviewed-packs.md` | Production, real data, secrets, auth or anything public until it reaches 1.0 and has been audited |
+| **Rust** (first choice) | New services, APIs, workers, CLIs, bots, desktop apps (via Tauri), libraries, and native or WASM modules | Sites and apps built on a JavaScript framework (Astro, Next.js, Expo, Shopify), and rewrites of working code without a measured need |
+| **Blood** (trial) | Test apps only, where a fast compiled language might beat Rust or TypeScript; see `reviewed-packs.md` | Production, real data, secrets, auth or anything public until it reaches 1.0 and has been audited. Check its releases and security page at each toolbelt review, and reconsider it then |
 | **Tailwind + shadcn/ui** | Default React UI (Next.js, Tauri webview); Tailwind + daisyUI for Astro. Other systems and when to pick them: `ui-and-motion.md` | A second component system in the same frontend |
-| **Node.js** | Production runtime for Next.js and most server code (latest LTS, pinned in `.nvmrc`, `engines`, Dockerfile, CI) | - |
-| **Bun** (first choice) | Installs (`bun install`), scripts and tasks in new repos, for faster builds; also standalone services, workers and CLIs that don't depend on Node-only APIs. Commit `bun.lock` and use `bun install --frozen-lockfile` in CI and Docker | Production runtime for Next.js unless verified end to end (build, image, native packages); Node LTS stays the runtime. Fall back to npm, or pnpm for monorepos, when a package or tool fails under Bun, and record why. Move an existing repo over only as its own change, with a full build and test run |
+| **Node.js** | Production runtime for Next.js, and for packages that fail under Bun (latest LTS, pinned in `.nvmrc`, `engines`, Dockerfile, CI) | New standalone services that Rust or Bun can run |
+| **Bun** (first choice for TypeScript) | Installs (`bun install`), scripts and tasks in new repos, for faster builds; also standalone services, workers and CLIs that Rust doesn't suit. Commit `bun.lock` and use `bun install --frozen-lockfile` in CI and Docker | Production runtime for Next.js unless verified end to end (build, image, native packages); Node LTS stays the runtime. Fall back to npm, or pnpm for monorepos, when a package or tool fails under Bun, and record why. Move an existing repo over only as its own change, with a full build and test run |
 | **PostgreSQL** | Default store for all custom application data | Caching, queues, ephemeral state (Redis) |
 | **Drizzle ORM** (default) / **Prisma** | Type-safe access to a schema the app owns. Drizzle for SQL-close control and light runtime; Prisma when the project already uses it or its migration/Studio workflow is wanted | Both on one schema - one ORM and one migration owner per database; neither over CMS-managed tables |
 | **Redis** | Caching, shared rate limits, locks, sessions, pub/sub, and high-volume queues (BullMQ), once a concrete need appears | Authoritative records (Postgres). Ordinary background jobs start on pg-boss, which needs no extra service |
 | **React Native + Expo** | iOS/Android apps, optionally alongside a Next.js web app sharing one backend and Zod/TypeScript contracts | Content sites and desktop apps |
 
-Rule of thumb: Next.js + Postgres + Drizzle on Node LTS is the default web-app path, with Bun for installs and scripts; run background jobs with pg-boss; add Redis when caching, shared rate limits, pub/sub or heavy queues need it; add Expo for mobile; reach for Rust when the product is a desktop app or has a measured performance hotspot.
+Rule of thumb: Next.js + Postgres + Drizzle on Node LTS is the default web-app path, with Bun for installs and scripts; run background jobs with pg-boss; add Redis when caching, shared rate limits, pub/sub or heavy queues need it; add Expo for mobile; write anything that doesn't need a JavaScript framework in Rust first (see the language order).
 
 ## Core technologies
 
