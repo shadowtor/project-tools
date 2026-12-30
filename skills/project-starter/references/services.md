@@ -11,7 +11,7 @@ Add one only for a named requirement.
 | Authentik | Central SSO across several services |
 | Cloudflare R2 | Hot, frequently served files (zero egress); keep restricted files private and serve via signed URLs or an authenticated route |
 | Backblaze B2 | Cold/bulk storage: backups, archives, uploads, exports; scoped keys; immutable backups; check data-residency before storing personal data offshore |
-| Redis | Shared cache, rate limits and locks; Postgres stays authoritative. Background jobs use pg-boss |
+| Redis | Cache, shared rate limits, locks, pub/sub and high-volume queues; Postgres stays authoritative. Ordinary background jobs start on pg-boss |
 | Search | Start with Postgres full-text search (`tsvector` + GIN, `pg_trgm` for fuzzy); no extra service. Add Meilisearch (`meilisearch/meilisearch`, ~60k stars, active) when you need typo-tolerant instant search: community edition is MIT, but some enterprise features are BUSL-1.1 (check which you use); sync from Postgres, never make it the source of truth; never expose the master key to the browser, use tenant tokens or search-only keys. Typesense is GPL-3.0 (self-hosting is fine, check before bundling). Orama (Apache-2.0, ~10k stars) for small in-browser search; Pagefind (MIT, ~5.6k stars) for static-site search (Astro). Not installed or tried |
 | Vectors and queues in Postgres | pgvector (PostgreSQL licence, ~24k stars) for embeddings before adding a vector database; pg-boss (MIT, active) is the default for background jobs and runs in 14 of our projects. ParadeDB (AGPL-3.0, ~9.6k stars) adds BM25 search inside Postgres: AGPL, so check before using. pgvector and ParadeDB not tried yet |
 | Cloudflare Web Analytics | Default cookieless analytics (no consent banner needed); off on `test.` |

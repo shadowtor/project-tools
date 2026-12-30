@@ -11,12 +11,12 @@ Choose **one** component system, **one** icon set and **one** motion library per
 | **Mantine** | Data-heavy internal tools that need many ready-made components | Don't mix with shadcn |
 | **Medusa UI** | Medusa admin extensions | Match the host admin |
 | **App Bridge + Polaris web components** | Shopify embedded apps | Match the Shopify admin; no second design system |
-| **Semi Design** (`@douyinfe/semi-ui`) | Option for a React admin that wants a full design system | Not used in any project yet. Spike one page first: Next.js App Router/SSR and React 19 support are unconfirmed, and keyboard support is partial |
+| **Semi Design** (`@douyinfe/semi-ui`, MIT) | Alternative to shadcn for React admin and portal UIs that want a complete, consistent design system out of the box: thousands of design tokens, dark mode, 10+ languages with RTL, a Figma kit | Spike one page first and record the result: Next.js App Router/SSR and React 19 support are unconfirmed, and keyboard support is partial |
 | **Astryx** (`meta/astryx`, MIT) | Option for account/admin-heavy React 19 apps | Needs StyleX; check it is out of beta |
 
 ## Icons
 
-Lucide with shadcn (it is what shadcn's components import). Font Awesome where a project already uses it or needs brand logos. Iconoir (MIT, 1,671 icons) or Phosphor (MIT) when a brand wants a different feel. Never mix styles.
+Lucide with shadcn (it is what shadcn's components import). Font Awesome where a project already uses it or needs brand logos. **Iconoir** (MIT, 1,671 icons; React, React Native, Vue and CSS) is the backup when Lucide lacks an icon the project needs or its style doesn't suit the brand; switch the whole set rather than mixing. Phosphor (MIT) is a third option.
 
 ## Motion
 

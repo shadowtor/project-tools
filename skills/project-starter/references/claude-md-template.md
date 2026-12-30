@@ -55,8 +55,8 @@ Goal: fewer manual checks by the developer. When spawning a sub-agent, give it t
 - Run the CLI with `DISABLE_TELEMETRY=1` set (user-level env var); never turn telemetry back on without asking.
 
 ## Preferred technologies
-- Default web app: Next.js + PostgreSQL + Drizzle (Prisma only if already used), Tailwind + shadcn/ui for React (daisyUI for Astro), pg-boss for background jobs, Redis only when a need appears, Expo for mobile. Desktop and performance-critical native code: Rust (Tauri). See `project-starter` `stack.md` "Where to use the preferred technologies".
-- npm on the pinned Node LTS for installs, scripts and runtime (pnpm for monorepos). Keep Bun only where the repo already uses it.
+- Default web app: Next.js + PostgreSQL + Drizzle (Prisma only if already used), Tailwind + shadcn/ui for React (Semi Design as the alternative; daisyUI for Astro), pg-boss for background jobs, Redis when a need appears, Expo for mobile. Desktop and performance-critical native code: Rust (Tauri). See `project-starter` `stack.md` "Where to use the preferred technologies".
+- Prefer Bun for installs and scripts in new repos (faster builds); keep Node LTS as the production runtime unless Bun is verified end to end for that project. Fall back to npm or pnpm only when something fails under Bun, and record why.
 
 ## Secrets (Infisical)
 - Secrets live in the shared self-hosted Infisical, not in `.env` / `.infra` files. Run commands that need them as `infisical run --env=dev -- <cmd>`; never print, log, echo or commit secret values.

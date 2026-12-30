@@ -30,15 +30,16 @@ Preserve an existing project's architecture. Record the selected stack, exceptio
 | --- | --- | --- |
 | **Next.js** | Any authenticated web app, SaaS, portal, dashboard; Payload-backed apps; the web half of a web + mobile product | Content-led marketing sites (use Astro) |
 | **Rust** | Desktop apps (via Tauri), CLIs, and performance- or memory-critical services and libraries; native modules/WASM where JS is the measured bottleneck | CRUD web apps and anything where JS/TS is fast enough - the build and hiring cost isn't worth it |
+| **Blood** (trial) | Test apps only, where a fast compiled language might beat Rust or TypeScript; see `reviewed-packs.md` | Production, real data, secrets, auth or anything public until it reaches 1.0 and has been audited |
 | **Tailwind + shadcn/ui** | Default React UI (Next.js, Tauri webview); Tailwind + daisyUI for Astro. Other systems and when to pick them: `ui-and-motion.md` | A second component system in the same frontend |
 | **Node.js** | Production runtime for Next.js and most server code (latest LTS, pinned in `.nvmrc`, `engines`, Dockerfile, CI) | - |
-| **Bun** | Optional: standalone services, workers and CLIs that don't depend on Node-only APIs, or a repo already on `bun.lock` | Replacing npm or pnpm in a working repo, or the production runtime for Next.js. npm on the pinned Node LTS is the default for new repos; pnpm for monorepos |
+| **Bun** (first choice) | Installs (`bun install`), scripts and tasks in new repos, for faster builds; also standalone services, workers and CLIs that don't depend on Node-only APIs. Commit `bun.lock` and use `bun install --frozen-lockfile` in CI and Docker | Production runtime for Next.js unless verified end to end (build, image, native packages); Node LTS stays the runtime. Fall back to npm, or pnpm for monorepos, when a package or tool fails under Bun, and record why. Move an existing repo over only as its own change, with a full build and test run |
 | **PostgreSQL** | Default store for all custom application data | Caching, queues, ephemeral state (Redis) |
 | **Drizzle ORM** (default) / **Prisma** | Type-safe access to a schema the app owns. Drizzle for SQL-close control and light runtime; Prisma when the project already uses it or its migration/Studio workflow is wanted | Both on one schema - one ORM and one migration owner per database; neither over CMS-managed tables |
-| **Redis** | Shared rate limits, locks, sessions and caches, only once a concrete need appears | Background jobs (pg-boss in Postgres) or authoritative records |
+| **Redis** | Caching, shared rate limits, locks, sessions, pub/sub, and high-volume queues (BullMQ), once a concrete need appears | Authoritative records (Postgres). Ordinary background jobs start on pg-boss, which needs no extra service |
 | **React Native + Expo** | iOS/Android apps, optionally alongside a Next.js web app sharing one backend and Zod/TypeScript contracts | Content sites and desktop apps |
 
-Rule of thumb: Next.js + Postgres + Drizzle on Node LTS is the default web-app path; run background jobs with pg-boss; add Redis only for shared rate limits or caching; add Expo for mobile; reach for Rust when the product is a desktop app or has a measured performance hotspot.
+Rule of thumb: Next.js + Postgres + Drizzle on Node LTS is the default web-app path, with Bun for installs and scripts; run background jobs with pg-boss; add Redis when caching, shared rate limits, pub/sub or heavy queues need it; add Expo for mobile; reach for Rust when the product is a desktop app or has a measured performance hotspot.
 
 ## Core technologies
 
@@ -55,7 +56,7 @@ Rule of thumb: Next.js + Postgres + Drizzle on Node LTS is the default web-app p
 
 ## UI and motion
 
-Component systems, icons, motion and charts live in `ui-and-motion.md`; read it before choosing a UI framework or adding motion. Design ideas and assets are in `inspiration.md`. Default: Tailwind + shadcn/ui for React, daisyUI for Astro; one component system, icon set and animation library per project.
+Component systems, icons, motion and charts live in `ui-and-motion.md`; read it before choosing a UI framework or adding motion. Design ideas and assets are in `inspiration.md`. Default: Tailwind + shadcn/ui for React (Semi Design is the alternative), daisyUI for Astro; one component system, icon set and animation library per project.
 
 ## Cloudflare speed, tags and consent (sites proxied through Cloudflare)
 

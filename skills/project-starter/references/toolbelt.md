@@ -9,7 +9,7 @@ Reviewed 30 December 2026 against 45 local projects. Read this when a project ne
 | Need | Tool | Status | Boundary |
 | --- | --- | --- | --- |
 | Runtime validation | [Zod](https://zod.dev/) | Use | API inputs, forms, env config, external data. Enforce on the server; types alone validate nothing. Don't duplicate rules a CMS owns |
-| Background jobs | [pg-boss](https://github.com/timgit/pg-boss) | Use | Runs in Postgres, so no Redis. The default queue in our projects |
+| Background jobs | [pg-boss](https://github.com/timgit/pg-boss) | Use | Runs in Postgres, so no extra service. The default queue in our projects; BullMQ on Redis for high volume or when Redis is already there |
 | Logging | [Pino](https://getpino.io/) | Use | JSON logs with redaction for secrets and personal data |
 | File storage | `@aws-sdk/client-s3` | Use | One client for R2 and B2; presigned URLs for private files |
 | Images on the server | [sharp](https://sharp.pixelplumbing.com/) | Use | Resize, convert, strip metadata. Check the musl build loads in Alpine images |
@@ -50,7 +50,7 @@ Provide keyboard or button alternatives for every drag action, and test on touch
 
 | Need | Tool | Status | Boundary |
 | --- | --- | --- | --- |
-| Unit and integration tests | [Vitest](https://vitest.dev/) | Use | The default runner. Keep an existing suite that works |
+| Unit and integration tests | [Vitest](https://vitest.dev/) | Use | The default runner; start it with `bun run test`, because `bun test` runs Bun's own runner instead. Keep an existing suite that works |
 | Real database in tests | [Testcontainers](https://node.testcontainers.org/) (Postgres) | Use | Instead of mocking SQL |
 | Browser journeys | [Playwright](https://playwright.dev/) | Use | Login, forms, purchases. Wait for a state or animation end, never a fixed delay |
 | Accessibility checks | `@axe-core/playwright` | Use | In the same journeys, both themes. Catches only part of WCAG, so still do the keyboard pass |
@@ -59,6 +59,6 @@ Provide keyboard or button alternatives for every drag action, and test on touch
 
 ## Keep only where already installed
 
-Don't add these to new projects, and don't migrate working code just to remove them: Formik, Cypress, Lodash, Day.js, dotenv (runtimes load `.env` themselves), React Datepicker, SortableJS, react-spring, Locomotive Scroll, NextAuth (use Better Auth), BullMQ (use pg-boss unless Redis is already there for a reason).
+Don't add these to new projects, and don't migrate working code just to remove them: Formik, Cypress, Lodash, Day.js, dotenv (runtimes load `.env` themselves), React Datepicker, SortableJS, react-spring, Locomotive Scroll, NextAuth (use Better Auth).
 
 **Avoid:** Shopify Draggable (archived), React DnD (no release since 2022), Grid.js (no release since 2024), fullPage.js (GPL or paid; CSS scroll snap does it), Hammer.js (use Pointer Events).
