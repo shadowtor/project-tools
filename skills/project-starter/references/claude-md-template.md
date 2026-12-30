@@ -56,6 +56,7 @@ Goal: fewer manual checks by the developer. When spawning a sub-agent, give it t
 
 ## Preferred technologies
 - Default web app: Next.js + PostgreSQL + Drizzle (Prisma only if already used), Tailwind + shadcn/ui for React (Semi Design as the alternative; daisyUI for Astro), pg-boss for background jobs, Redis when a need appears, Expo for mobile. Desktop and performance-critical native code: Rust (Tauri). See `project-starter` `stack.md` "Where to use the preferred technologies".
+- New code that doesn't need a JavaScript framework (services, workers, CLIs, bots, desktop): Rust first, then Bun with TypeScript, then Node with npm as a last resort. Blood only in test apps until it reaches 1.0 and is audited. Don't rewrite existing projects to follow this order.
 - Prefer Bun for installs and scripts in new repos (faster builds); keep Node LTS as the production runtime unless Bun is verified end to end for that project. Fall back to npm or pnpm only when something fails under Bun, and record why.
 
 ## Secrets (Infisical)
