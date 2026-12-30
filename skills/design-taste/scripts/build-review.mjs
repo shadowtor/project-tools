@@ -1,7 +1,7 @@
 // Builds a self-contained love-or-pass page from a folder of screenshots.
 // Usage: bun build-review.mjs <image-folder> <output.html> [site name]
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { extname, join, parse } from "node:path";
+import { extname, join } from "node:path";
 
 const [dir, out, site = "this site"] = process.argv.slice(2);
 if (!dir || !out) {
@@ -13,7 +13,7 @@ const items = readdirSync(dir)
   .filter((f) => types[extname(f).toLowerCase()])
   .sort()
   .map((f) => ({
-    name: parse(f).name,
+    name: f, // full filename: votes are keyed by it, and a.jpg and a.png must stay separate
     src: `data:image/${types[extname(f).toLowerCase()]};base64,${readFileSync(join(dir, f)).toString("base64")}`,
   }));
 if (!items.length) {
