@@ -8,7 +8,7 @@ Agent skills for starting, auditing and polishing software projects. Each skill 
 | [`app-legal-risk-audit`](skills/app-legal-risk-audit) | Audits a codebase against 31 legal/compliance risks (privacy, consent, takedown, accessibility, AI disclosure, regulator laws) with `file:line` evidence |
 | [`security-holes-audit`](skills/security-holes-audit) | Report-first audit against 40 common security holes; fixes only what you approve, one at a time |
 | [`ux-details-builder`](skills/ux-details-builder) | Checks 20 premium UX details and builds the ones that fit, respecting reduced motion |
-| [`design-taste`](skills/design-taste) | Learns what you like before a site is designed: you love or pass about 20 designs, it pitches the patterns as rules, and saves only the ones you approve |
+| [`design-taste`](skills/design-taste) | Learns what you like before anything is designed (sites, apps, brands, graphics, fashion, products, games): you love or pass about 20 designs, it pitches the patterns as rules, and saves only the ones you approve |
 | [`claude-md-cleanup`](skills/claude-md-cleanup) | Keep/cut table for every line of a CLAUDE.md, applied only after approval |
 | [`readiness`](skills/readiness) | Runs a project's release checks in parallel on one commit, with report-only review agents and a single report |
 | [`git-pushing`](skills/git-pushing) | Commits and pushes safely: stages by name, checks for secrets, writes a conventional message, stays off the default branch |
@@ -37,7 +37,7 @@ Ask in plain language, or name the skill:
 - "Is my app breaking the law? Start with number 6" -> `app-legal-risk-audit`
 - "Audit my codebase for security holes, report first" -> `security-holes-audit`
 - "Make this feel more premium" -> `ux-details-builder`
-- "Learn my taste for this site before we design it" -> `design-taste`
+- "Learn my taste for this project before we design it" -> `design-taste`
 - "My CLAUDE.md is bloated" -> `claude-md-cleanup`
 - "Run the readiness checks", "Set up readiness here" or "Roll out readiness to my other projects" -> `readiness`
 - "Commit and push this" -> `git-pushing`
