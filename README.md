@@ -10,7 +10,7 @@ Agent skills for starting, auditing and polishing software projects. Each skill 
 | [`ux-details-builder`](skills/ux-details-builder) | Checks 20 premium UX details and builds the ones that fit, respecting reduced motion |
 | [`design-taste`](skills/design-taste) | Learns what you like before anything is designed (sites, apps, brands, graphics, fashion, products, games): you love or pass about 20 designs, it pitches the patterns as rules, and saves only the ones you approve |
 | [`claude-md-cleanup`](skills/claude-md-cleanup) | Keep/cut table for every line of a CLAUDE.md, applied only after approval |
-| [`readiness`](skills/readiness) | Runs a project's release checks in parallel on one commit, with report-only review agents and a single report |
+| [`readiness`](skills/readiness) | Runs a project's release checks in parallel on one commit, with report-only review agents and a single report. Also lists slow CI jobs |
 | [`git-pushing`](skills/git-pushing) | Commits and pushes safely: stages by name, checks for secrets, writes a conventional message, stays off the default branch |
 | [`changelog-generator`](skills/changelog-generator) | Writes `CHANGELOG.md`, version bumps and release notes from git history, in plain language |
 
