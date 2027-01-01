@@ -31,14 +31,24 @@ async function api(path) {
   return res.json();
 }
 
+// GitHub lists at most 100 a page, and at most 1,000 runs for one search.
+export async function all(path, key, get = api) {
+  const items = [];
+  for (let page = 1, batch; page === 1 || batch.length === 100; page++) {
+    batch = (await get(`${path}${path.includes("?") ? "&" : "?"}per_page=100&page=${page}`))[key];
+    items.push(...batch);
+  }
+  return items;
+}
+
 async function repoJobs(repo, days) {
   const since = new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 10);
-  const { workflow_runs: runs } = await api(`repos/${repo}/actions/runs?status=success&per_page=60&created=%3E%3D${since}`);
+  const queue = await all(`repos/${repo}/actions/runs?status=success&created=%3E%3D${since}`, "workflow_runs");
+  if (queue.length >= 1000) console.error(`${repo}: only the newest 1,000 runs were read; use fewer --days`);
   const jobs = [];
-  const queue = [...runs];
   await Promise.all(Array.from({ length: 8 }, async () => {
     for (let run; (run = queue.shift()); )
-      for (const j of (await api(`repos/${repo}/actions/runs/${run.id}/jobs?per_page=100`)).jobs)
+      for (const j of await all(`repos/${repo}/actions/runs/${run.id}/jobs`, "jobs"))
         // The event is part of the name: a release job often does more than the pull request job of the same name.
         if (j.conclusion === "success") jobs.push({ name: `${run.name} / ${j.name} (${run.event})`, start: j.started_at, minutes: (new Date(j.completed_at) - new Date(j.started_at)) / 60_000 });
   }));
