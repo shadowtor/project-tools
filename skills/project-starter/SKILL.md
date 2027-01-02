@@ -15,6 +15,7 @@ The defaults live in `references/` so they can be edited without touching this f
 | Reference | Read it when |
 | --- | --- |
 | `references/stack.md` | choosing architecture, UI, database, auth, storage, email, hosting, deploy flow |
+| `references/blood-and-rust.md` | building or rewriting anything in Blood or Rust: where each is allowed, installs, CI, reviewed tools |
 | `references/deploy.md` | setting up or changing a Coolify deploy, GitHub Actions image build, tunnel route or host firewall |
 | `references/toolbelt.md` | a project needs a specific capability (validation, jobs, forms, drag and drop, tables, maps, 3D, testing) |
 | `references/dev-tooling.md` | installing or running the baseline security/QA tools |
