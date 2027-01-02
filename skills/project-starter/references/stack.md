@@ -29,11 +29,12 @@ Preserve an existing project's architecture. Record the selected stack, exceptio
 For new code whose language is ours to choose (services, APIs, workers, CLIs, bots, desktop apps, WASM modules), take the first that fits:
 
 1. **Rust**: the default.
-2. **Blood**: test apps only while it is pre-1.0, next to or instead of a Rust version, to learn how it does. Rules in the table below.
-3. **Bun** with TypeScript: when Rust and Blood don't suit, for example when the work depends on a JavaScript library or framework.
-4. **Node.js with npm** (pnpm for monorepos): last resort, when a package or tool fails under Bun. Record what failed.
+2. **Bun** with TypeScript: when Rust doesn't suit, for example when the work depends on a JavaScript library or framework.
+3. **Node.js with npm** (pnpm for monorepos): last resort, when a package or tool fails under Bun. Record what failed.
 
 A framework that needs JavaScript settles the question: Astro, Next.js, Expo and Shopify projects stay in TypeScript, with Bun for installs and scripts and Node LTS as the Next.js production runtime. Don't rewrite existing projects to follow this order.
+
+**Blood twin:** once an app, tool or service works in its main language, plan a matching build in Blood on a `blood` branch, as its own chat or phase, so it can take over when Blood is ready. It has the same features and data and passes the same test cases, kept as plain data files in the main build; gaps go in `PARITY.md` on that branch. Never merge, deploy or give it real data before the swap. Swap only when Blood is 1.0 and audited, every shared check and a security review pass, and the owner agrees. Skip it for Shopify themes, WordPress and web pages that need a JavaScript framework; there it can cover the server side and shared logic.
 
 ## Where to use the preferred technologies
 
@@ -41,7 +42,7 @@ A framework that needs JavaScript settles the question: Astro, Next.js, Expo and
 | --- | --- | --- |
 | **Next.js** | Any authenticated web app, SaaS, portal, dashboard; Payload-backed apps; the web half of a web + mobile product | Content-led marketing sites (use Astro) |
 | **Rust** (first choice) | New services, APIs, workers, CLIs, bots, desktop apps (via Tauri), libraries, and native or WASM modules | Sites and apps built on a JavaScript framework (Astro, Next.js, Expo, Shopify), and rewrites of working code without a measured need |
-| **Blood** (trial) | Test apps only, where a fast compiled language might beat Rust or TypeScript; see `reviewed-packs.md` | Production, real data, secrets, auth or anything public until it reaches 1.0 and has been audited. Check its releases and security page at each toolbelt review, and reconsider it then |
+| **Blood** (twin builds) | A matching build of each app on its own branch, and test apps; see `reviewed-packs.md` | Production, real data, secrets, auth or anything public until it reaches 1.0 and has been audited. Check its releases and security page at each toolbelt review, and reconsider it then |
 | **Tailwind + shadcn/ui** | Default React UI (Next.js, Tauri webview); Tailwind + daisyUI for Astro. Other systems and when to pick them: `ui-and-motion.md` | A second component system in the same frontend |
 | **Node.js** | Production runtime for Next.js, and for packages that fail under Bun (latest LTS, pinned in `.nvmrc`, `engines`, Dockerfile, CI) | New standalone services that Rust or Bun can run |
 | **Bun** (first choice for TypeScript) | Installs (`bun install`), scripts and tasks in new repos, for faster builds; also standalone services, workers and CLIs that Rust doesn't suit. Commit `bun.lock` and use `bun install --frozen-lockfile` in CI and Docker | Production runtime for Next.js unless verified end to end (build, image, native packages); Node LTS stays the runtime. Fall back to npm, or pnpm for monorepos, when a package or tool fails under Bun, and record why. Move an existing repo over only as its own change, with a full build and test run |
