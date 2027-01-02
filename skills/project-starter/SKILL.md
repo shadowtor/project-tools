@@ -22,6 +22,7 @@ The defaults live in `references/` so they can be edited without touching this f
 | `references/claude-setup.md` | setting up Claude Code plugins, MCP servers, skills and the GSD workflow |
 | `references/claude-md-template.md` | creating or extending the project's CLAUDE.md |
 | `references/ui-and-motion.md` | choosing a component system, icon set, motion library or charts |
+| `references/install-and-consent.md` | adding the "Get the app" steps and bar, or a cookie notice |
 | `references/inspiration.md` | looking for design ideas, assets or effects to borrow |
 | `references/services.md` | a project names an optional service: analytics, search, queues, bot protection, monitoring |
 | `references/reviewed-packs.md` | checking whether a skill, repo or tool was already vetted, or adding a new one |

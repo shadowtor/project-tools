@@ -35,7 +35,7 @@ Provide keyboard or button alternatives for every drag action, and test on touch
 | Carousels | CSS scroll snap first, then [Swiper](https://swiperjs.com/) | Option | Import only the modules used; no forced autoplay |
 | Command menu, toasts | `cmdk`, `sonner` | Use | Both come through shadcn |
 | 3D | [Three.js](https://threejs.org/) | Use | glTF/GLB, lazy-loaded, static fallback. A viewer doesn't prove a model is printable |
-| Installable app (PWA) | Web manifest plus a small service worker; [Serwist](https://serwist.pages.dev/) for offline caching | Use | Never cache signed-in pages. Two manifests where public and staff sides differ |
+| Installable app (PWA) | Web manifest plus a small service worker; [Serwist](https://serwist.pages.dev/) for offline caching | Use | Never cache signed-in pages. Two manifests where public and staff sides differ. Install steps and the one-time bar for signed-in people: `install-and-consent.md` |
 
 ## Media and AI
 

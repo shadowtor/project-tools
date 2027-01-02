@@ -159,6 +159,8 @@ One checklist for designing, building and reviewing UI. Each rule is a default, 
 | A6 | Positive framing | Benefits framed positively ("You saved $34", "Free cancellation for 24 hours") | All |
 | A7 | Keep flows short (Parkinson) | No needless steps or waits in task flows | D, R |
 | A8 | Honest persuasion | Trust badges, reviews, urgency, scarcity and rewards are real and true, never manipulative (also checked by `app-legal-risk-audit`) | All |
+| A9 | Small cookie notice | None if only essential cookies are set; otherwise a small corner card with one sentence, two same-size buttons and "Manage choices", covering no control (`project-starter` `install-and-consent.md`) | All |
+| A10 | Install prompt | Signed-in people see one "Get the app" bar per device, never together with the cookie notice or a toast; permanent links remain (same file) | Web-first apps with sign-in |
 
 ## Copy and AI tells
 
