@@ -121,7 +121,7 @@ Mail transport is chosen by environment variables only (`SMTP_HOST/PORT/USER/PAS
 
 Read `deploy.md` before setting up or changing a deploy: shared workflow, Coolify gotchas, tunnels, host protection.
 
-- Build in GitHub Actions on self-hosted runners for private repos (GitHub-hosted for public ones; see `deploy.md`), push an image to GHCR (commit-SHA tag + moving branch tag), and have the host pull the finished image; deploy only after verification and publishing succeed. Keep builds off shared production servers.
+- Build in GitHub Actions on Ubicloud runners for private repos (GitHub-hosted for public ones; see `deploy.md`), push an image to GHCR (commit-SHA tag + moving branch tag), and have the host pull the finished image; deploy only after verification and publishing succeed. Keep builds off shared production servers.
 - Design for the free allowance (public repos free; private repos share plan minutes); cache, cancel superseded runs, short artifact retention, no surprise overages.
 - Build-time public variables as build args; runtime secrets in the host's secret store; never in the repo or the frontend bundle. Pin third-party actions and reusable workflows to full commit SHAs, with Dependabot for `github-actions`.
 - Default-deny inbound on new Linux hosts; SSH keys only, no password or root login; verify real exposure (Docker-published ports can bypass host firewalls); keep databases and queues on private networks; protect admin UIs with SSO/Access.
