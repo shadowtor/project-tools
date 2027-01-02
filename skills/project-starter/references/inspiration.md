@@ -27,6 +27,7 @@ Copy only what the design needs and restyle it to the brand tokens. Anything usi
 - **3D projects only:** ThreeUI (Three.js components and shaders), Glass3D (glass effects), Jolt Physics (`JoltPhysics.js`, MIT), Effekseer (`EffekseerForWebGL`, MIT, particles). To rig a model for animation: the Blender MCP (`rig_model`) first; SkinTokens (`VAST-AI-Research/SkinTokens`, MIT, replaces UniRig) needs an NVIDIA card with 14 GB or more, or its Hugging Face demo, which uploads the model, so never private client work. Not tried yet.
 - **Page transitions:** native view transitions first (`modern-web-guidance`); SSGOI only where they fall short.
 - **Hand-drawn or sketch style:** Rough.js, Manim (maths), sakuga-vfx, pixelfx, huashu-art-motion, anidoodle, papercraft. Names seen on screen, not verified.
+- **Crash-to-hacked easter egg:** anantagame.com/aeriebank (seen 2027-01-02; the user loves it). A believable site tears into static as you scroll, shows a fake blue screen, then returns with the same layout in hacker colours and its copy crossed out and rewritten. Built from a 1.4 s video plus ordinary styling, no 3D. Use it as a hidden extra, 404 page or launch reveal on bold brands. Play it once, make it skippable, load it only when triggered, never in cart, checkout or account pages, no more than three flashes a second, and a calm version under reduced motion.
 
 ### Forge fragments (seen 2026-12-14)
 
