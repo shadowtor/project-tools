@@ -12,7 +12,7 @@ Works for a new or an existing project. `project-starter` runs it as part of its
    - *Real:* a bug the check caught. Report it; fix it separately from this setup.
    - *Expected for now:* such as "is this live" before a deploy. Say so.
 5. **Prove the parallel run is honest.** Run any check that failed only in the parallel run again on its own. If it passes alone, it needs a `lock` or `exclusive`.
-6. **Check CI speed** using the CI section in `SKILL.md`. Make it a separate commit or pull request, so it can be undone alone.
+6. **Check CI speed** with `scripts/ci-times.mjs` and the CI section in `SKILL.md`. Make it a separate commit or pull request, so it can be undone alone.
 
 **Done when:** `--list` works, one full run has a report, every failure is sorted as above, and the time against the one-after-another time is recorded in the pull request.
 

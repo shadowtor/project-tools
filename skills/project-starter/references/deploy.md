@@ -4,10 +4,17 @@ Working detail behind the "Hosting and deploy" defaults in `stack.md`. Shopify/O
 
 ## Build and deploy flow
 
-GitHub Actions builds and verifies on the user's own self-hosted runners (private repos), pushes to `ghcr.io/<owner>/<repo>`, then Coolify pulls the image as a *Docker Image* resource.
+GitHub Actions builds and verifies on hosted runners, pushes to `ghcr.io/<owner>/<repo>`, then Coolify pulls the image as a *Docker Image* resource.
 
 - **Never build on the Coolify host:** no repository builds, Nixpacks, Dockerfile builds or self-hosted Actions runner there. Builds have exhausted shared servers and caused outages. Runners belong on a separate machine; don't buy a build server by default.
-- **Runners:** private repos use `runs-on: [self-hosted, <label>]` on every job, and pass `runs-on: <label>` to the shared workflow below, which otherwise defaults to `ubuntu-latest`. Register a runner for the repo before the first push, or its jobs queue forever. Public repos stay on GitHub-hosted runners: a pull request from a stranger must never run code on the user's hardware.
+- **Runners:** every private repo's jobs use `runs-on: ${{ vars.CI_RUNNER || '<default label>' }}`, and pass the same value as `runs-on` to the shared workflow below, which otherwise defaults to `ubuntu-latest`. The default label is the user's hosted runner provider (Ubicloud, for example, is cheaper than GitHub's own). One repo can then move to another runner by setting its `CI_RUNNER` variable, with no code change. Self-hosted runners are the exception: they slow whatever else that machine runs, and a repo needs one registered before its first push, or its jobs queue forever. Public repos stay on GitHub-hosted runners: a pull request from a stranger must never run code on the user's own machine or account.
+- **Fast from the start:** no pull request job takes longer than 15 minutes. Set these up with the first workflow, because they are harder to add to a large suite:
+  - `timeout-minutes` on every job, about twice its normal time.
+  - One database server per job. Each test file gets its own database in it, copied from a migrated template, so files can run side by side.
+  - Slow suites split over jobs with a matrix and `--shard`.
+  - Two screen sizes, a phone and a desktop, on pull requests. All sizes nightly and before a release.
+  - No job that runs twice for one commit, once for the push and once for the pull request.
+  - Check it with the `readiness` skill's `scripts/ci-times.mjs`.
 - **Permissions:** scoped publishing rights in Actions, a read-only `read:packages` credential on the host for private images, and deploy credentials limited to trusted branch/environment jobs. Untrusted pull requests must not publish images or trigger deploys.
 - **Billing:** check current [Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [Packages](https://docs.github.com/en/billing/concepts/product-billing/github-packages) terms at setup. Keep a repo private when it needs to be; don't publish code to get free builds.
 
@@ -21,7 +28,7 @@ Use `shadowtor/ci-workflows/.github/workflows/image-deploy.yml` (public). Each r
 | `build-args` | public values only, per environment, from repo variables (`TEST_*` / `MAIN_*`) |
 | `variant` | set when build args differ per environment, so production never reuses a test image |
 | `environment` | `test` or `production`, branch-restricted, holding the deploy-only `COOLIFY_DEPLOY_TOKEN` |
-| `runs-on` | the self-hosted runner label for private repos |
+| `runs-on` | the same `CI_RUNNER` expression as the other jobs, for private repos |
 | `coolify-app-uuid` | from repo variables |
 | `sha` | rollback: pass an older commit through `workflow_dispatch` |
 

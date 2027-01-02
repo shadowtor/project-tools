@@ -78,8 +78,21 @@ Then prove it: compare one parallel run with a one-by-one run. The results must 
 
 ## When CI is the slow part
 
-Read the step timings of a few recent runs before changing anything: `gh run view <id> --json jobs`. Usual causes:
+The budget is 15 minutes for any one pull request job. List the slowest jobs, and flag those over budget or more than 25% (and two minutes) slower than they were:
 
+```
+node <skill folder>/scripts/ci-times.mjs owner/repo owner/other-repo     # no repo: the one in this folder
+```
+
+It reads the last 14 days through a signed-in `gh` and exits 1 when something is flagged. A release job that is slow on purpose, such as a full screen-size sweep, can stay; say so in the report.
+
+Fix a flagged job by making the same tests finish sooner. Never drop, skip or shorten one. Read the step timings of a few recent runs before changing anything: `gh run view <id> --json jobs`. Usual causes:
+
+- **Everything runs in one job.** Split the slow suite with a matrix and `--shard=${{ matrix.part }}/3`, each part with its own database. If branch rules require the old job name, keep a job with that name that has `if: always()`, needs the parts, and fails unless each result is `success`: a skipped required check counts as passing.
+- **Each test file starts its own database server.** Start one per run and give each file its own database in it, copied from a migrated template.
+- **More test workers than cores.** They starve each other. Use one per core.
+- **Every screen size on every pull request.** Check a phone and a desktop size there, and all sizes nightly and before a release.
+- **Uploads that send one file at a time**, such as source maps. Send several at once.
 - **The image build waits for the tests.** Build it at the same time and deploy only when both pass.
 - **A cache that costs more than it saves.** Compare the restore and save time with a clean install.
 - **Every build stage is exported to the cache.** With Docker buildx, `mode=min` exports only the final image's layers.
