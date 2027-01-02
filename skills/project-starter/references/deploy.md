@@ -4,10 +4,10 @@ Working detail behind the "Hosting and deploy" defaults in `stack.md`. Shopify/O
 
 ## Build and deploy flow
 
-GitHub Actions builds and verifies on the user's own self-hosted runners (private repos), pushes to `ghcr.io/<owner>/<repo>`, then Coolify pulls the image as a *Docker Image* resource.
+GitHub Actions builds and verifies on Ubicloud runners (private repos; GitHub-hosted for public ones), pushes to `ghcr.io/<owner>/<repo>`, then Coolify pulls the image as a *Docker Image* resource.
 
 - **Never build on the Coolify host:** no repository builds, Nixpacks, Dockerfile builds or self-hosted Actions runner there. Builds have exhausted shared servers and caused outages. Runners belong on a separate machine; don't buy a build server by default.
-- **Runners:** private repos use `runs-on: [self-hosted, <label>]` on every job, and pass `runs-on: <label>` to the shared workflow below, which otherwise defaults to `ubuntu-latest`. Register a runner for the repo before the first push, or its jobs queue forever. Public repos stay on GitHub-hosted runners: a pull request from a stranger must never run code on the user's hardware.
+- **Runners:** private repos use `runs-on: ${{ vars.CI_RUNNER || 'ubicloud-standard-2' }}` on every job, and pass the same expression to the shared workflow below (v1.3.0 or later), which otherwise defaults to `ubuntu-latest`. A repo moves to another runner by setting its `CI_RUNNER` variable, with no code change; do that only when the user asks. If a job stays queued, check that the Ubicloud GitHub app can see the repo and that its spending limit hasn't been reached. Public repos use GitHub-hosted runners: a stranger's pull request must never run on the user's hardware or bill.
 - **Permissions:** scoped publishing rights in Actions, a read-only `read:packages` credential on the host for private images, and deploy credentials limited to trusted branch/environment jobs. Untrusted pull requests must not publish images or trigger deploys.
 - **Billing:** check current [Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [Packages](https://docs.github.com/en/billing/concepts/product-billing/github-packages) terms at setup. Keep a repo private when it needs to be; don't publish code to get free builds.
 
@@ -21,7 +21,7 @@ Use `shadowtor/ci-workflows/.github/workflows/image-deploy.yml` (public). Each r
 | `build-args` | public values only, per environment, from repo variables (`TEST_*` / `MAIN_*`) |
 | `variant` | set when build args differ per environment, so production never reuses a test image |
 | `environment` | `test` or `production`, branch-restricted, holding the deploy-only `COOLIFY_DEPLOY_TOKEN` |
-| `runs-on` | the self-hosted runner label for private repos |
+| `runs-on` | the runner expression above, for private repos |
 | `coolify-app-uuid` | from repo variables |
 | `sha` | rollback: pass an older commit through `workflow_dispatch` |
 
